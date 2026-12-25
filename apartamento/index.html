@@ -427,8 +427,8 @@ const PECAS = (() => {
   const caixote = (S, y0, y1, z0 = .08, z1 = .9) => S('#f1efe9', caixa(-4.63, y0, z0, xf, y1, z1)), C = (id, nome) => N(id, nome, 'cozinha');
   const KG = C('KG', 'Armários da cozinha'), KT = C('KT', 'Coluna técnica'), KN = C('KN', 'Nicho aberto'), KF = C('KF', 'Frigorífico'), KO = C('KO', 'Forno'), KP = C('KP', 'Placa de indução'), KH = C('KH', 'Exaustor'), KM = C('KM', 'Micro-ondas'), KL = C('KL', 'Máquina de lavar loiça'), KS = C('KS', 'Caixotes de lixo (sob o lava-loiça)'), KR = C('KR', 'Máquina de lavar roupa'), KB = C('KB', 'Bancada e revestimento em pedra');
   // colunas altas
-  KG(K.armario, caixa(-4.65, -4.44, 0, xf + .02, -4.42, 2.47)); KG('#4c4038', caixa(-4.14, -4.42, 0, -4.12, .16, .08));
-  for (const [S, y0, y1] of [[KT, -4.42, -3.82], [KN, -3.82, -3.22], [KF, -3.22, -2.62]]) { S('#f1efe9', caixa(-4.63, y0, .08, xf, y0 + .018, 2.46), caixa(-4.63, y1 - .018, .08, xf, y1, 2.46), caixa(-4.63, y0 + .018, .08, xf, y1 - .018, .098), caixa(-4.63, y0 + .018, 2.44, xf, y1 - .018, 2.46)); frente(S, y0, y1, 1.86, 2.46); }
+  KG(K.armario, caixa(-4.65, -4.44, 0, xf + .02, -4.42, 2.45)); KG('#4c4038', caixa(-4.14, -4.42, 0, -4.12, .16, .08));
+  for (const [S, y0, y1] of [[KT, -4.42, -3.82], [KN, -3.82, -3.22], [KF, -3.22, -2.62]]) { S('#f1efe9', caixa(-4.63, y0, .08, xf, y0 + .018, 2.45), caixa(-4.63, y1 - .018, .08, xf, y1, 2.45), caixa(-4.63, y0 + .018, .08, xf, y1 - .018, .098), caixa(-4.63, y0 + .018, 2.43, xf, y1 - .018, 2.45)); frente(S, y0, y1, 1.86, 2.452); }
   for (const [S, y] of [[KT, -3.85], [KF, -2.65]]) { const a = y - .57, b = y + .03; frente(S, a, b, .08, .872); frente(S, a, b, .872, 1.86); puxV(S, y, .92, 1.32); puxV(S, y, .64, .83); }
   KT('#f1efe9', caixa(-4.3, -4.402, .854, xf, -3.838, .872), caixa(-4.63, -4.402, 1.584, xf, -3.838, 1.602), caixa(-4.63, -4.402, 2.242, -4.17, -3.838, 2.26));
   KT('#e4e2da', caixa(-4.3, -4.17, 1.2, -4.2, -3.9, 1.56), caixa(-4.3, -4.37, 1.08, -4.19, -4.2, 1.38)); KT('#3a302b', caixa(-4.3, -4.12, .95, -4.22, -3.95, 1.18));
@@ -444,12 +444,12 @@ const PECAS = (() => {
   caixote(KL, -1.03, -.43); frente(KL, -1.03, -.43, .08, .905); puxH(KL, -.73, .85, .4);
   KS('#f1efe9', caixa(-4.63, -.43, .08, xf, .17, .7), caixa(-4.63, .152, .7, xf, .17, .9), caixa(-4.63, -.43, .7, xf, -.412, .9)); frente(KS, -.43, .17, .08, .49); frente(KS, -.43, .17, .49, .905); puxH(KS, -.13, .435, .4); puxH(KS, -.13, .85, .4);
   KR('#f3f3f1', caixa(-4.63, .77, .01, -4.07, 1.34, .85)); KR('#c9cccd', caixa(-4.07, .78, .74, -4.065, 1.33, .84)); KR('#4b5357', (o => (o.tris.forEach(t => t.v = t.v.map(([x, w, z]) => [-4.07 + z, w, x]).reverse()), o))(cilindro(.42, 1.055, .18, 0, .02)));
-  KB(K.pedra, prisma([[-4.65, -2.62], [-4.03, -2.62], [-4.03, 1.36], [-4.65, 1.36]], .905, .935, {furos: [[[-4.59, -.39], [-4.11, -.39], [-4.11, .12], [-4.59, .12]]]}), caixa(-4.65, -2.62, .935, -4.635, .17, 1.5));
-  KP('#161618', caixa(-4.6, -2.2, .935, -4.09, -1.62, .943)); KH(K.preto, caixa(-4.6, -2.2, 1.47, -4.28, -1.65, 1.5));
+  KB(K.pedra, prisma([[-4.65, -2.62], [-4.03, -2.62], [-4.03, 1.36], [-4.65, 1.36]], .905, .935, {furos: [[[-4.59, -.39], [-4.11, -.39], [-4.11, .12], [-4.59, .12]]]}), caixa(-4.65, -2.62, .935, -4.635, .17, 1.465));
+  KP('#161618', caixa(-4.6, -2.2, .935, -4.09, -1.62, .943)); KH(K.preto, caixa(-4.6, -2.2, 1.452, -4.28, -1.65, 1.465));
   // armários superiores
-  const xs = -4.27, sup = (S, y0, y1, z0, yp) => { S('#f1efe9', caixa(-4.63, y0, z0, xs, y1, 2.46)); frente(S, y0, y1, z0, 2.46, xs); puxV(S, yp, z0 + .06, z0 + .24, xs); };
-  sup(KG, -2.62, -2.22, 1.5, -2.26); sup(KG, -2.22, -1.63, 1.5, -2.18); sup(KG, -1.63, -1.03, 1.9, -1.07); sup(KG, -1.03, -.43, 1.5, -.47); sup(KG, -.43, .17, 1.5, -.39);
-  KM('#39363a', caixa(-4.63, -1.625, 1.503, -4.25, -1.035, 1.897)); KM('#17171a', caixa(-4.25, -1.55, 1.58, -4.244, -1.21, 1.82), caixa(-4.25, -1.2, 1.58, -4.244, -1.11, 1.82)); KM('#a08f78', caixa(-4.244, -1.48, 1.63, -4.242, -1.28, 1.76));
+  const xs = -4.27, sup = (S, y0, y1, z0, yp) => { S('#f1efe9', caixa(-4.63, y0, z0, xs, y1, 2.45)); frente(S, y0, y1, z0 - .002, 2.452, xs); puxV(S, yp, z0 + .06, z0 + .24, xs); };
+  sup(KG, -2.62, -2.22, 1.465, -2.26); sup(KG, -2.22, -1.63, 1.465, -2.18); sup(KG, -1.63, -1.03, 1.9, -1.07); sup(KG, -1.03, -.43, 1.465, -.47); sup(KG, -.43, .17, 1.465, -.39);
+  KM('#39363a', caixa(-4.63, -1.625, 1.465, -4.25, -1.035, 1.897)); KM('#17171a', caixa(-4.25, -1.55, 1.58, -4.244, -1.21, 1.82), caixa(-4.25, -1.2, 1.58, -4.244, -1.11, 1.82)); KM('#a08f78', caixa(-4.244, -1.48, 1.63, -4.242, -1.28, 1.76));
 
   // WC
   const W = (id, nome) => N(id, nome, 'mobiliario'), WA = W('WA', 'Móvel do lavatório'), WD = W('WD', 'Resguardo de duche'), WT = W('WT', 'Toalheiro'), WE = W('WE', 'Espelho e candeeiro do WC'), WN = W('WN', 'Torneira do lavatório');
