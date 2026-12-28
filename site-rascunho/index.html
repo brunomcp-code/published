@@ -1,78 +1,63 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<title>Arquitetura e BIM — rascunho</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="color-scheme" content="dark">
+<title>B&amp;M — Espaços digitais</title>
 <style>
-:root{--bg:#f6f3ee;--panel:#fffdf9;--ink:#1d1b18;--mute:#6f6a62;--line:#e1dbd0;--acc:#b4532a}
-@media (prefers-color-scheme:dark){:root{--bg:#161412;--panel:#1f1c19;--ink:#efe9df;--mute:#a39b8e;--line:#35302a;--acc:#e07a4a}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-.w{max-width:880px;margin:0 auto;padding:0 20px}
-header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-header b,h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
-nav{display:flex;gap:18px;align-items:center}
-nav a{color:var(--mute);text-decoration:none}
-nav button{background:none;border:1px solid var(--line);border-radius:8px;color:inherit;font:inherit;padding:2px 10px;cursor:pointer}
-.tag{display:inline-block;color:var(--acc);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.hero{padding:72px 0 56px}
-h1{font-size:clamp(32px,6vw,52px);line-height:1.15;margin:8px 0 16px}
-.lead{color:var(--mute);font-size:18px;max-width:60ch}
-section{padding:40px 0;border-top:1px solid var(--line)}
-h2{font-size:26px;margin:0 0 18px}
-h3{font-size:20px;margin:6px 0 8px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
-.flow{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
-.flow li{border:1px solid var(--line);border-radius:20px;padding:3px 13px;font-size:14px}
-.flow li+li::before{content:"→ ";color:var(--acc)}
-.mute{color:var(--mute)}
-footer{border-top:1px solid var(--line);padding-top:20px;padding-bottom:40px;color:var(--mute);font-size:13px}
-[data-l="en"] [lang="pt-PT"],[data-l="pt"] [lang="en-GB"]{display:none}
+:root{--bg:#0e1013;--card:#16191e;--ink:#edeff2;--mute:#9aa1ac;--line:#2a2f37;--acc:#4fd1b5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:0 auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:18px;padding-bottom:18px}
+nav{display:flex;gap:26px;align-items:center;flex-wrap:wrap;font-size:14px}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:10px 20px;font-weight:600;font-size:14px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#07211b}
+.band{border-block:1px solid var(--line);background:radial-gradient(#2b333d 1px,transparent 1.4px) 0 0/18px 18px}
+.hero{padding-top:104px;padding-bottom:104px}
+h1{font-size:clamp(34px,5.6vw,66px);line-height:1.08;letter-spacing:-.025em;margin:0 0 20px;max-width:18ch}
+h1 span{color:var(--acc)}
+.hero p{font-size:19px;max-width:58ch;color:var(--mute);margin:0 0 32px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+section{padding-top:88px}
+h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.015em;margin:0 0 28px}
+h3{font-size:19px;margin:0 0 8px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+.c p,.c ul{color:var(--mute);margin:0}
+.c ul{padding-left:18px;margin-top:14px;font-size:14.5px}
+.c svg{display:block;width:100%;height:auto;border-bottom:1px solid var(--line);margin-bottom:20px;padding-bottom:16px;color:#7d8794}
+.k{font:12px ui-monospace,Consolas,monospace;color:var(--acc);display:block;margin-bottom:8px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0 0;font-size:14.5px}
+dt{color:var(--ink);font-weight:600}dd{margin:0;color:var(--mute)}
+.end{margin-top:96px;padding:36px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.end h2{margin:0;font-size:26px}
+footer{color:var(--mute);font-size:13px;padding-top:40px;padding-bottom:40px}
 </style>
 </head>
-<body data-l="pt">
-<header class="w">
-  <b><span lang="pt-PT">Arquitetura e BIM</span><span lang="en-GB">Architecture and BIM</span></b>
-  <nav>
-    <a href="#projetos"><span lang="pt-PT">Projetos</span><span lang="en-GB">Projects</span></a>
-    <a href="#servicos"><span lang="pt-PT">Serviços</span><span lang="en-GB">Services</span></a>
-    <a href="#sobre"><span lang="pt-PT">Sobre</span><span lang="en-GB">About</span></a>
-    <button id="lang" type="button">EN</button>
-  </nav>
-</header>
-<main class="w">
-  <div class="hero">
-    <span class="tag"><span lang="pt-PT">Versão em rascunho</span><span lang="en-GB">Draft version</span></span>
-    <h1><span lang="pt-PT">Do levantamento ao fabrico, com informação em que se pode confiar.</span><span lang="en-GB">From survey to fabrication, with information you can trust.</span></h1>
-    <p class="lead"><span lang="pt-PT">Arquitetura, BIM e gestão de informação: modelos em que cada medida tem origem conhecida.</span><span lang="en-GB">Architecture, BIM and information management: models in which every dimension has a known source.</span></p>
-  </div>
-  <section id="projetos">
-    <h2><span lang="pt-PT">Projetos</span><span lang="en-GB">Projects</span></h2>
-    <article class="card">
-      <span class="tag"><span lang="pt-PT">Em curso</span><span lang="en-GB">In progress</span></span>
-      <h3><span lang="pt-PT">Embarcação de recreio: da nuvem de pontos ao CNC</span><span lang="en-GB">Leisure boat: from point cloud to CNC</span></h3>
-      <p lang="pt-PT">Tratar o levantamento por nuvem de pontos e chegar a informação pronta para fabrico. Cada medida indica a sua origem (medida, espelhada ou completada), para a incerteza ficar à vista.</p>
-      <p lang="en-GB">Processing a point cloud survey into information ready for fabrication. Every dimension states its source (measured, mirrored or completed), so that uncertainty stays visible.</p>
-      <ul class="flow" lang="pt-PT"><li>Nuvem de pontos</li><li>Modelo de referência</li><li>Peças paramétricas</li><li>Lista de corte</li><li>DXF</li></ul>
-      <ul class="flow" lang="en-GB"><li>Point cloud</li><li>Reference model</li><li>Parametric parts</li><li>Cutting list</li><li>DXF</li></ul>
-    </article>
-  </section>
-  <section id="servicos">
-    <h2><span lang="pt-PT">Serviços</span><span lang="en-GB">Services</span></h2>
-    <p class="mute"><span lang="pt-PT">Em preparação.</span><span lang="en-GB">Coming soon.</span></p>
-  </section>
-  <section id="sobre">
-    <h2><span lang="pt-PT">Sobre</span><span lang="en-GB">About</span></h2>
-    <p class="mute"><span lang="pt-PT">Em preparação.</span><span lang="en-GB">Coming soon.</span></p>
-  </section>
+<body>
+<header class="w"><a href="#"><b>B&amp;M</b> · Espaços digitais</a>
+<nav><a href="#servicos">Serviços</a><a href="#casos">Casos</a><a href="#equipa">Equipa</a><a class="btn pri" href="#contacto">Contacto</a></nav></header>
+<main>
+<div class="band"><div class="w hero">
+<h1>Modelos BIM e automação para <span>menos trabalho repetido</span></h1>
+<p>Para ateliês de arquitetura e projetos que precisam de informação organizada: modelação, levantamento 3D e fluxos automatizados.</p>
+<div class="acts"><a class="btn pri" href="#contacto">Falar sobre um projeto</a><a class="btn" href="#casos">Ver casos</a></div></div></div>
+<div class="w">
+<section id="servicos"><h2>Serviços</h2>
+<div class="g">
+<div class="c"><h3>Modelação e gestão BIM</h3><p>Modelos organizados para extrair desenhos, quantidades e listas.</p><ul><li>Modelo em ArchiCAD</li><li>Regras de informação e nomenclatura</li><li>Coordenação</li></ul></div>
+<div class="c"><h3>Levantamento 3D para modelo</h3><p>Da nuvem de pontos a um modelo de trabalho.</p><ul><li>Tratamento da nuvem</li><li>Modelo de referência</li><li>Origem de cada medida identificada</li></ul></div>
+<div class="c"><h3>Automação com IA</h3><p>Scripts e fluxos para tarefas que se repetem.</p><ul><li>Desenho paramétrico</li><li>Listas e exportações</li><li>Verificações</li></ul></div></div></section>
+<section id="casos"><h2>Casos</h2>
+<div class="g">
+<article class="c"><svg viewBox="0 0 500 250" fill="none" stroke="currentColor"><path d="M40 220H460M70 220V40H430V220M70 90H430M160 90V220M250 90V220M340 90V220"/><path d="M145 140v24M175 140v24M325 140v24M355 140v24" stroke="#4fd1b5"/></svg><span class="k">AUTOMAÇÃO</span><h3>Carpintarias das zonas comuns de um hotel</h3><dl><dt>Pedido</dt><dd>Desenhar as carpintarias das zonas comuns.</dd><dt>Método</dt><dd>Desenho automatizado.</dd></dl></article>
+<article class="c"><svg viewBox="0 0 500 250" fill="none" stroke="currentColor"><path d="M40 100Q260 40 460 90L420 180Q230 230 90 180Z"/><path d="M110 86V188M180 74V205M250 68V212M320 68V202M390 76V186" stroke="#4fd1b5"/></svg><span class="k">LEVANTAMENTO → CNC</span><h3>Embarcação de recreio</h3><dl><dt>Pedido</dt><dd>Informação para fabrico a partir de uma nuvem de pontos.</dd><dt>Método</dt><dd>Modelo de referência, peças paramétricas, lista de corte e DXF.</dd></dl></article></div></section>
+<section id="equipa"><h2>Equipa</h2>
+<div class="g"><div class="c"><h3>Bruno Pereira</h3><p>Arquiteto. ArchiCAD e BIM, Porto.</p></div><div class="c"><h3>Marco</h3><p>Arquiteto com experiência em desenvolvimento de projeto, detalhamento e modelação.</p></div></div></section>
+<div class="end c" id="contacto"><h2>Tem um projeto para organizar?</h2><a class="btn pri" href="mailto:brunomcp.arch@icloud.com">brunomcp.arch@icloud.com</a></div>
+</div>
 </main>
-<footer class="w"><span lang="pt-PT">Rascunho: textos provisórios.</span><span lang="en-GB">Draft: provisional text.</span></footer>
-<script>
-const b=document.getElementById("lang");
-b.addEventListener("click",()=>{const en=document.body.dataset.l==="pt";document.body.dataset.l=en?"en":"pt";document.documentElement.lang=en?"en-GB":"pt-PT";b.textContent=en?"PT":"EN"});
-</script>
+<footer class="w">B&amp;M · rascunho</footer>
 </body>
 </html>
