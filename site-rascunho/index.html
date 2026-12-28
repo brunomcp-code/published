@@ -16,7 +16,7 @@ nav{display:flex;gap:26px;align-items:center;flex-wrap:wrap;font-size:14px}
 .band{border-block:1px solid var(--line);background:radial-gradient(#2b333d 1px,transparent 1.4px) 0 0/18px 18px}
 .hero{padding-top:104px;padding-bottom:104px}
 h1{font-size:clamp(34px,5.6vw,66px);line-height:1.08;letter-spacing:-.025em;margin:0 0 20px;max-width:18ch}
-h1 span{color:var(--acc)}
+h1>span:not([lang]){color:var(--acc)}
 .hero p{font-size:19px;max-width:58ch;color:var(--mute);margin:0 0 32px}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 section{padding-top:88px}
@@ -34,7 +34,7 @@ dt{color:var(--ink);font-weight:600}dd{margin:0;color:var(--mute)}
 .end h2{margin:0;font-size:26px}
 footer{color:var(--mute);font-size:13px;padding-top:40px;padding-bottom:40px}
 
-.case{height:260vh}
+.case{height:180vh}
 .stick{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:4fr 7fr;gap:32px;align-items:center}
 .stick svg{display:block;width:100%;height:auto;max-height:86vh}
 .stick h3{font-size:28px;line-height:1.2}
@@ -42,35 +42,37 @@ footer{color:var(--mute);font-size:13px;padding-top:40px;padding-bottom:40px}
 .leg li{border-top:1px solid var(--line);padding:6px 0}
 .bar{height:2px;background:var(--line);margin-top:18px}.bar i{display:block;height:100%;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
 @media(max-width:760px){.stick{grid-template-columns:1fr;gap:8px;align-content:center}.stick svg{max-height:46vh}.stick h3{font-size:21px}.leg{display:none}}
+[data-l="pt"] [lang="en-GB"],[data-l="en"] [lang="pt-PT"]{display:none}
+button.btn{background:none;color:inherit;font-family:inherit;cursor:pointer}
 </style>
 </head>
-<body>
-<header class="w"><a href="#"><b>B&amp;M</b> · Espaços digitais</a>
-<nav><a href="#servicos">Serviços</a><a href="#casos">Casos</a><a href="#equipa">Equipa</a><a class="btn pri" href="#contacto">Contacto</a></nav></header>
+<body data-l="pt">
+<header class="w"><a href="#"><b>B&amp;M</b> · <span><span lang="pt-PT">Espaços digitais</span><span lang="en-GB">Digital spaces</span></span></a>
+<nav><a href="#servicos"><span lang="pt-PT">Serviços</span><span lang="en-GB">Services</span></a><a href="#casos"><span lang="pt-PT">Casos</span><span lang="en-GB">Cases</span></a><a href="#equipa"><span lang="pt-PT">Equipa</span><span lang="en-GB">Team</span></a><button class="btn" id="lang" type="button" aria-label="Language">EN</button><a class="btn pri" href="#contacto"><span lang="pt-PT">Contacto</span><span lang="en-GB">Contact</span></a></nav></header>
 <main>
 <div class="band"><div class="w hero">
-<h1>Modelos BIM e automação para <span>menos trabalho repetido</span></h1>
-<p>Para ateliês de arquitetura e projetos que precisam de informação organizada: modelação, levantamento 3D e fluxos automatizados.</p>
-<div class="acts"><a class="btn pri" href="#contacto">Falar sobre um projeto</a><a class="btn" href="#casos">Ver casos</a></div></div></div>
+<h1><span lang="pt-PT">Modelos BIM e automação para </span><span lang="en-GB">BIM models and automation for </span><span><span lang="pt-PT">menos trabalho repetido</span><span lang="en-GB">less repetitive work</span></span></h1>
+<p><span lang="pt-PT">Para ateliês de arquitetura e projetos que precisam de informação organizada: modelação, levantamento 3D e fluxos automatizados.</span><span lang="en-GB">For architecture practices and projects that need organised information: modelling, 3D survey and automated workflows.</span></p>
+<div class="acts"><a class="btn pri" href="#contacto"><span lang="pt-PT">Falar sobre um projeto</span><span lang="en-GB">Discuss a project</span></a><a class="btn" href="#casos"><span lang="pt-PT">Ver casos</span><span lang="en-GB">View cases</span></a></div></div></div>
 <div class="w">
-<section id="servicos"><h2>Serviços</h2>
+<section id="servicos"><h2><span lang="pt-PT">Serviços</span><span lang="en-GB">Services</span></h2>
 <div class="g">
-<div class="c"><h3>Modelação e gestão BIM</h3><p>Modelos organizados para extrair desenhos, quantidades e listas.</p><ul><li>Modelo em ArchiCAD</li><li>Regras de informação e nomenclatura</li><li>Coordenação</li></ul></div>
-<div class="c"><h3>Levantamento 3D para modelo</h3><p>Da nuvem de pontos a um modelo de trabalho.</p><ul><li>Tratamento da nuvem</li><li>Modelo de referência</li><li>Origem de cada medida identificada</li></ul></div>
-<div class="c"><h3>Automação com IA</h3><p>Scripts e fluxos para tarefas que se repetem.</p><ul><li>Desenho paramétrico</li><li>Listas e exportações</li><li>Verificações</li></ul></div></div></section>
-<section id="casos"><h2>Casos</h2>
-<article class="case"><div class="stick"><div><span class="k">AUTOMAÇÃO</span><h3>Carpintarias das zonas comuns de um hotel</h3><dl><dt>Pedido</dt><dd>Desenhar as carpintarias das zonas comuns.</dd><dt>Método</dt><dd>Desenho automatizado.</dd></dl><ul class="leg"><li>Tampo</li><li>Portas</li><li>Prateleiras e divisórias</li><li>Caixa</li><li>Costas e rodapé</li></ul><div class="bar"><i></i></div></div>
-<svg id="movel" viewBox="-370 -335 740 640" role="img" aria-label="Axonometria explodida: Carpintarias das zonas comuns de um hotel"></svg></div></article><article class="case"><div class="stick"><div><span class="k">LEVANTAMENTO → CNC</span><h3>Embarcação de recreio</h3><dl><dt>Pedido</dt><dd>Informação para fabrico a partir de uma nuvem de pontos.</dd><dt>Método</dt><dd>Modelo de referência, peças paramétricas, lista de corte e DXF.</dd></dl><ul class="leg"><li>Superstrutura</li><li>Convés</li><li>Anteparas</li><li>Casco</li></ul><div class="bar"><i></i></div></div>
+<div class="c"><h3><span lang="pt-PT">Modelação e gestão BIM</span><span lang="en-GB">BIM modelling and management</span></h3><p><span lang="pt-PT">Modelos organizados para extrair desenhos, quantidades e listas.</span><span lang="en-GB">Organised models from which to extract drawings, quantities and schedules.</span></p><ul><li><span lang="pt-PT">Modelo em ArchiCAD</span><span lang="en-GB">ArchiCAD model</span></li><li><span lang="pt-PT">Regras de informação e nomenclatura</span><span lang="en-GB">Information and naming rules</span></li><li><span lang="pt-PT">Coordenação</span><span lang="en-GB">Coordination</span></li></ul></div>
+<div class="c"><h3><span lang="pt-PT">Levantamento 3D para modelo</span><span lang="en-GB">3D survey to model</span></h3><p><span lang="pt-PT">Da nuvem de pontos a um modelo de trabalho.</span><span lang="en-GB">From point cloud to a working model.</span></p><ul><li><span lang="pt-PT">Tratamento da nuvem</span><span lang="en-GB">Point cloud processing</span></li><li><span lang="pt-PT">Modelo de referência</span><span lang="en-GB">Reference model</span></li><li><span lang="pt-PT">Origem de cada medida identificada</span><span lang="en-GB">Source of every dimension identified</span></li></ul></div>
+<div class="c"><h3><span lang="pt-PT">Automação com IA</span><span lang="en-GB">Automation with AI</span></h3><p><span lang="pt-PT">Scripts e fluxos para tarefas que se repetem.</span><span lang="en-GB">Scripts and workflows for repetitive tasks.</span></p><ul><li><span lang="pt-PT">Desenho paramétrico</span><span lang="en-GB">Parametric drawing</span></li><li><span lang="pt-PT">Listas e exportações</span><span lang="en-GB">Schedules and exports</span></li><li><span lang="pt-PT">Verificações</span><span lang="en-GB">Checks</span></li></ul></div></div></section>
+<section id="casos"><h2><span lang="pt-PT">Casos</span><span lang="en-GB">Cases</span></h2>
+<article class="case"><div class="stick"><div><span class="k"><span lang="pt-PT">AUTOMAÇÃO</span><span lang="en-GB">AUTOMATION</span></span><h3><span lang="pt-PT">Carpintarias das zonas comuns de um hotel</span><span lang="en-GB">Joinery for the common areas of a hotel</span></h3><dl><dt><span lang="pt-PT">Pedido</span><span lang="en-GB">Brief</span></dt><dd><span lang="pt-PT">Desenhar as carpintarias das zonas comuns.</span><span lang="en-GB">Draw the joinery for the common areas.</span></dd><dt><span lang="pt-PT">Método</span><span lang="en-GB">Method</span></dt><dd><span lang="pt-PT">Desenho automatizado.</span><span lang="en-GB">Automated drawing.</span></dd></dl><ul class="leg"><li><span lang="pt-PT">Tampo</span><span lang="en-GB">Worktop</span></li><li><span lang="pt-PT">Portas</span><span lang="en-GB">Doors</span></li><li><span lang="pt-PT">Prateleiras e divisórias</span><span lang="en-GB">Shelves and dividers</span></li><li><span lang="pt-PT">Caixa</span><span lang="en-GB">Carcass</span></li><li><span lang="pt-PT">Costas e rodapé</span><span lang="en-GB">Back panel and plinth</span></li></ul><div class="bar"><i></i></div></div>
+<svg id="movel" viewBox="-370 -335 740 640" role="img" aria-label="Axonometria explodida: Carpintarias das zonas comuns de um hotel"></svg></div></article><article class="case"><div class="stick"><div><span class="k"><span lang="pt-PT">LEVANTAMENTO → CNC</span><span lang="en-GB">SURVEY → CNC</span></span><h3><span lang="pt-PT">Embarcação de recreio</span><span lang="en-GB">Leisure boat</span></h3><dl><dt><span lang="pt-PT">Pedido</span><span lang="en-GB">Brief</span></dt><dd><span lang="pt-PT">Informação para fabrico a partir de uma nuvem de pontos.</span><span lang="en-GB">Fabrication information from a point cloud.</span></dd><dt><span lang="pt-PT">Método</span><span lang="en-GB">Method</span></dt><dd><span lang="pt-PT">Modelo de referência, peças paramétricas, lista de corte e DXF.</span><span lang="en-GB">Reference model, parametric parts, cutting list and DXF.</span></dd></dl><ul class="leg"><li><span lang="pt-PT">Superstrutura</span><span lang="en-GB">Superstructure</span></li><li><span lang="pt-PT">Convés</span><span lang="en-GB">Deck</span></li><li><span lang="pt-PT">Anteparas</span><span lang="en-GB">Bulkheads</span></li><li><span lang="pt-PT">Casco</span><span lang="en-GB">Hull</span></li></ul><div class="bar"><i></i></div></div>
 <svg id="barco" viewBox="-370 -335 740 640" role="img" aria-label="Axonometria explodida: Embarcação de recreio"></svg></div></article>
-<article class="case"><div class="stick"><div><span class="k">LEVANTAMENTO → BIM</span><h3>Moradia: do levantamento à divisão em frações</h3><dl><dt>Pedido</dt><dd>Conhecer a casa existente e preparar a sua divisão em frações.</dd><dt>Método</dt><dd>Nuvem de pontos e medidas laser, modelo BIM do existente e desenhos com as áreas ligadas.</dd></dl><ul class="leg"><li>Cobertura</li><li>Pisos</li><li>Paredes interiores</li><li>Fachadas</li></ul><div class="bar"><i></i></div></div>
+<article class="case"><div class="stick"><div><span class="k"><span lang="pt-PT">LEVANTAMENTO → BIM</span><span lang="en-GB">SURVEY → BIM</span></span><h3><span lang="pt-PT">Moradia: do levantamento à divisão em frações</span><span lang="en-GB">House: from survey to division into separate units</span></h3><dl><dt><span lang="pt-PT">Pedido</span><span lang="en-GB">Brief</span></dt><dd><span lang="pt-PT">Conhecer a casa existente e preparar a sua divisão em frações.</span><span lang="en-GB">Understand the existing house and prepare its division into separate units.</span></dd><dt><span lang="pt-PT">Método</span><span lang="en-GB">Method</span></dt><dd><span lang="pt-PT">Nuvem de pontos e medidas laser, modelo BIM do existente e desenhos com as áreas ligadas.</span><span lang="en-GB">Point cloud and laser measurements, BIM model of the existing building and drawings with linked areas.</span></dd></dl><ul class="leg"><li><span lang="pt-PT">Cobertura</span><span lang="en-GB">Roof</span></li><li><span lang="pt-PT">Pisos</span><span lang="en-GB">Floors</span></li><li><span lang="pt-PT">Paredes interiores</span><span lang="en-GB">Internal walls</span></li><li><span lang="pt-PT">Fachadas</span><span lang="en-GB">Façades</span></li></ul><div class="bar"><i></i></div></div>
 <svg id="casa" viewBox="-370 -335 740 640" role="img" aria-label="Axonometria explodida de uma moradia"></svg></div></article>
 </section>
-<section id="equipa"><h2>Equipa</h2>
-<div class="g"><div class="c"><h3>Bruno Pereira</h3><p>Arquiteto. ArchiCAD e BIM, Porto.</p></div><div class="c"><h3>Marco</h3><p>Arquiteto com experiência em desenvolvimento de projeto, pormenorização e modelação.</p></div></div></section>
-<div class="end c" id="contacto"><h2>Tem um projeto para organizar?</h2><a class="btn pri" href="mailto:brunomcp.arch@icloud.com">brunomcp.arch@icloud.com</a></div>
+<section id="equipa"><h2><span lang="pt-PT">Equipa</span><span lang="en-GB">Team</span></h2>
+<div class="g"><div class="c"><h3>Bruno Pereira</h3><p><span lang="pt-PT">Arquiteto. ArchiCAD e BIM, Porto.</span><span lang="en-GB">Architect. ArchiCAD and BIM, Porto, Portugal.</span></p></div><div class="c"><h3>Marco</h3><p><span lang="pt-PT">Arquiteto com experiência em desenvolvimento de projeto, pormenorização e modelação.</span><span lang="en-GB">Architect with experience in design development, detailing and modelling.</span></p></div></div></section>
+<div class="end c" id="contacto"><h2><span lang="pt-PT">Tem um projeto para organizar?</span><span lang="en-GB">Do you have a project to organise?</span></h2><a class="btn pri" href="mailto:brunomcp.arch@icloud.com">brunomcp.arch@icloud.com</a></div>
 </div>
 </main>
-<footer class="w">B&amp;M · rascunho</footer>
+<footer class="w"><span lang="pt-PT">B&amp;M · rascunho</span><span lang="en-GB">B&amp;M · draft</span></footer>
 <script>
 const NS="http://www.w3.org/2000/svg",C=Math.cos(Math.PI/6);
 const P=([x,y,z])=>((x-y)*C).toFixed(1)+","+((x+y)/2-z).toFixed(1);
@@ -142,10 +144,14 @@ const figs=[["movel",movel],["barco",barco],["casa",casa]].map(([id,f])=>{const 
  parts.forEach(q=>pose(q,1));const b=svg.getBBox();svg.setAttribute("viewBox",[b.x-12,b.y-12,b.width+24,b.height+24].join(" "));
  return{el,bar:el.querySelector(".bar i"),parts}});
 function frame(){for(const f of figs){const r=f.el.getBoundingClientRect();
-  let t=Math.min(1,Math.max(0,(-r.top/(r.height-innerHeight)-.08)/.72));const e=t*t*(3-2*t);
+  let t=Math.min(1,Math.max(0,(-r.top/(r.height-innerHeight)-.04)/.6));const e=t*t*(3-2*t);
   f.bar.style.transform="scaleX("+t+")";
   for(const{g,move}of f.parts){const[x,y,z]=move.map(v=>v*e);g.setAttribute("transform","translate("+((x-y)*C)+" "+((x+y)/2-z)+")")}}}
 addEventListener("scroll",()=>requestAnimationFrame(frame),{passive:true});addEventListener("resize",frame);frame();
+const lb=document.getElementById("lang");
+function setLang(l){document.body.dataset.l=l;document.documentElement.lang=l==="en"?"en-GB":"pt-PT";lb.textContent=l==="en"?"PT":"EN";frame()}
+lb.onclick=()=>setLang(document.body.dataset.l==="pt"?"en":"pt");
+if(!navigator.language.toLowerCase().startsWith("pt"))setLang("en");
 </script>
 </body>
 </html>
