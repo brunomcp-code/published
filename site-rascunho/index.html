@@ -70,7 +70,7 @@ button.btn{background:none;color:inherit;font-family:inherit;cursor:pointer}
 <article class="case"><div class="stick"><div><span class="k"><span lang="pt-PT">AUTOMAÇÃO → DOCUMENTAÇÃO</span><span lang="en-GB">AUTOMATION → DOCUMENTATION</span></span><h3><span lang="pt-PT">Processos automatizados</span><span lang="en-GB">Automated processes</span></h3><dl><dt><span lang="pt-PT">Pedido</span><span lang="en-GB">Brief</span></dt><dd><span lang="pt-PT">Preparar documentação técnica e legal de um edifício existente, com menos trabalho manual.</span><span lang="en-GB">Prepare technical and legal documentation for an existing building, with less manual work.</span></dd><dt><span lang="pt-PT">Método</span><span lang="en-GB">Method</span></dt><dd><span lang="pt-PT">Desenhos, áreas e documentos ligados ao modelo: o que muda num acompanha os outros.</span><span lang="en-GB">Drawings, areas and documents linked to the model: a change to one carries through to the others.</span></dd></dl><ul class="leg"><li><span lang="pt-PT">Modelação a partir de levantamento 3D</span><span lang="en-GB">Modelling from 3D survey</span></li><li><span lang="pt-PT">Gestão BIM</span><span lang="en-GB">BIM management</span></li><li><span lang="pt-PT">Automação de documentos</span><span lang="en-GB">Document automation</span></li><li><span lang="pt-PT">Verificação de coerência</span><span lang="en-GB">Consistency checks</span></li></ul><div class="bar"><i></i></div></div>
 <svg id="casa" viewBox="-370 -335 740 640" role="img" aria-label="Axonometria explodida de uma moradia"></svg></div></article>
 <article class="case"><div class="stick"><div><span class="k"><span lang="pt-PT">APRESENTAÇÃO → DISTRIBUIÇÃO</span><span lang="en-GB">PRESENTATION → DISTRIBUTION</span></span><h3><span lang="pt-PT">Metodologias de apresentação e distribuição</span><span lang="en-GB">Presentation and distribution methods</span></h3><dl><dt><span lang="pt-PT">Pedido</span><span lang="en-GB">Brief</span></dt><dd><span lang="pt-PT">Investigar melhores formas de produzir e mostrar um projeto.</span><span lang="en-GB">Research better ways to produce and show a project.</span></dd><dt><span lang="pt-PT">Método</span><span lang="en-GB">Method</span></dt><dd><span lang="pt-PT">Ensaiar métodos de automação, aprimorar os desenhos e criar maquetas virtuais a partir do mesmo modelo.</span><span lang="en-GB">Test automation methods, refine drawings and build virtual models from the same source model.</span></dd></dl><ul class="leg"><li><span lang="pt-PT">Investigação de métodos de automação</span><span lang="en-GB">Research into automation methods</span></li><li><span lang="pt-PT">Aprimoramento de desenhos</span><span lang="en-GB">Drawing refinement</span></li><li><span lang="pt-PT">Maquetas virtuais</span><span lang="en-GB">Virtual models</span></li><li><span lang="pt-PT">Apresentação e partilha na web</span><span lang="en-GB">Presentation and sharing on the web</span></li></ul><div class="bar"><i></i></div></div>
-<a class="maq" href="https://brunomcp-code.github.io/published/casa-da-maria/" target="_blank" rel="noopener"><span lang="pt-PT">Maqueta de apresentação</span><span lang="en-GB">Presentation model</span> ↗</a><svg id="distri" role="img" aria-label="Um modelo distribuído por vários suportes"></svg></div></article>
+<a class="maq" href="https://brunomcp-code.github.io/published/casa-da-maria/" target="_blank" rel="noopener"><span lang="pt-PT">Maqueta de apresentação</span><span lang="en-GB">Presentation model</span> ↗</a><svg id="distri" role="img" aria-label="Uma casa com o cenário a surgir à volta"></svg></div></article>
 </section>
 <section id="equipa"><h2><span lang="pt-PT">Equipa</span><span lang="en-GB">Team</span></h2>
 <div class="g"><div class="c"><h3>Bruno Pereira</h3><p><span lang="pt-PT">Arquiteto. ArchiCAD e BIM, Porto.</span><span lang="en-GB">Architect. ArchiCAD and BIM, Porto, Portugal.</span></p></div><div class="c"><h3>Marco</h3><p><span lang="pt-PT">Arquiteto com experiência em desenvolvimento de projeto, pormenorização e modelação.</span><span lang="en-GB">Architect with experience in design development, detailing and modelling.</span></p></div></div></section>
@@ -165,7 +165,6 @@ function casa(svg){const h=D.house,k=24,cx=-3.6,cy=11,cz=5.2;
 
 /* etiquetas: [parte, código, desvio]; ancoram no ponto da peça mais saliente na direção do desvio */
 const ETQ={
- distri:[[0,"MODELO",[-70,-30]],[1,"PDF-A3",[64,24]],[2,"WEB",[-56,-34]],[3,"MOBILE",[52,-30]]],
  barco:[[3,"DK-01",[-60,-34]],[3,"DK-02",[54,-30]],[2,"INT-01",[-72,-12]],[2,"INT-02",[64,-6]],[1,"BH-T02",[-70,18]],[1,"BH-T04",[66,22]],[0,"HL-BB",[-50,44]],[0,"HL-EB",[52,40]]],
  casa:[[9,"COB-01",[-58,-22]],[6,"P2-EXT",[-60,-8]],[7,"P2-INT",[62,-34]],[3,"P1-EXT",[62,-4]],[4,"P1-INT",[-120,-22]],[0,"P0-EXT",[56,34]],[5,"ALC-01",[-52,30]],[2,"ALC-00",[-40,44]]]};
 function etiquetar(svg,fig,lista){const marcas=lista.map(([i,cod,[dx,dy]])=>{const q=fig.list[i];
@@ -181,23 +180,37 @@ function etiquetar(svg,fig,lista){const marcas=lista.map(([i,cod,[dx,dy]])=>{con
  fig.pose=t=>{antes(t);const e=de(t),l=clamp((t-(fig.two?.7:.55))/.25).toFixed(2);
   for(const{r,q}of marcas){shift(r,q.move,e);r.setAttribute("opacity",l)}}}
 
-/* apresentação e distribuição: do modelo saem a folha, o ecrã e o telemóvel */
+/* apresentação: uma casa e o cenário que vai surgindo à volta */
 function distri(svg){
- const q=l=>path(l),cx=(g,l,o)=>el(g,q(l),o),linha={line:G,fill:"#16191e",w:.9},ac={line:A,fill:"#16191e",w:.9};
- const caixa=(g,x,y,z,w,d,h,o)=>{const X=x+w,Y=y+d,Z=z+h;cx(g,[[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],o);cx(g,[[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],o);cx(g,[[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],o)};
- const casinha=(g,x,y,z,k,o)=>{caixa(g,x,y,z,60*k,40*k,26*k,o);const X=x+60*k,Y=y+40*k,Z=z+26*k,m=y+20*k,T=Z+18*k;
-  cx(g,[[x,y,Z],[X,y,Z],[X,m,T],[x,m,T]],o);cx(g,[[x,Y,Z],[X,Y,Z],[X,m,T],[x,m,T]],o);cx(g,[[X,y,Z],[X,m,T],[X,Y,Z]],o)};
- const modelo=group(svg);caixa(modelo,-70,-55,-8,140,110,8,linha);casinha(modelo,-45,-30,0,1.5,ac);
- /* folha deitada */
- const folha=group(svg);caixa(folha,-60,-45,-12,120,90,2,linha);cx(folha,[[-50,-35,-10],[20,-35,-10],[20,20,-10],[-50,20,-10]],ac);
- for(const y of[28,34])cx(folha,[[-50,y,-10],[20,y,-10],[20,y+2,-10],[-50,y+2,-10]],linha);cx(folha,[[28,-35,-10],[50,-35,-10],[50,36,-10],[28,36,-10]],linha);
- /* portátil e telemóvel: ecrãs de pé, no plano xz */
- const ecra=(g,x,y,z,w,h)=>{caixa(g,x,y,z,w,4,h,linha);cx(g,[[x+5,y+4,z+5],[x+w-5,y+4,z+5],[x+w-5,y+4,z+h-5],[x+5,y+4,z+h-5]],ac)};
- const pc=group(svg);ecra(pc,-55,-30,6,110,70);caixa(pc,-55,-26,0,110,60,4,linha);casinha(pc,-22,-26,22,.6,ac);
- const tel=group(svg);ecra(tel,-20,0,0,40,74);casinha(tel,-13,4,26,.42,ac);
- const list=[{g:modelo,move:[0,0,0]},{g:folha,move:[55,55,-135]},{g:pc,move:[-135,60,45]},{g:tel,move:[120,-90,60]}];
- return{two:1,list,pose:t=>{const e=ease(clamp(t/.7));for(const p of list)shift(p.g,p.move,e);
-  for(const p of list.slice(1))p.g.setAttribute("opacity",clamp(t/.2).toFixed(2))}}}
+ const linha={line:G,fill:"#16191e",w:.9},ac={line:A,fill:"#16191e",w:.9},agua={line:A,fill:"#123a36",w:.9};
+ const cx=(g,l,o)=>el(g,path(l),o);
+ const caixa=(g,x,y,z,w,d,h,o=linha)=>{const X=x+w,Y=y+d,Z=z+h;cx(g,[[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],o);cx(g,[[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],o);cx(g,[[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],o)};
+ const arvore=(g,x,y,k)=>{caixa(g,x-2,y-2,0,4,4,18*k);const z=18*k,r=16*k,T=[x,y,z+44*k],c=[[x-r,y-r,z+16*k],[x+r,y-r,z+16*k],[x+r,y+r,z+16*k],[x-r,y+r,z+16*k]],B=[x,y,z];
+  for(let i=0;i<4;i++){cx(g,[c[i],c[(i+1)%4],B],ac);cx(g,[c[i],c[(i+1)%4],T],ac)}};
+ const pessoa=(g,x,y)=>{caixa(g,x,y,0,3,4,12);caixa(g,x+6,y,0,3,4,12);caixa(g,x,y,12,9,4,16);caixa(g,x+1.5,y,30,6,4,7)};
+ const casa=g=>{const x=-45,y=-30,X=45,Y=30,Z=40,m=0,T=66;caixa(g,x,y,0,90,60,Z,ac);
+  cx(g,[[x,y,Z],[X,y,Z],[X,m,T],[x,m,T]],ac);cx(g,[[x,Y,Z],[X,Y,Z],[X,m,T],[x,m,T]],ac);cx(g,[[X,y,Z],[X,m,T],[X,Y,Z]],ac);
+  cx(g,[[-30,30,0],[-14,30,0],[-14,30,26],[-30,30,26]],linha);for(const a of[0,22])cx(g,[[a,30,14],[a+15,30,14],[a+15,30,30],[a,30,30]],linha);
+  cx(g,[[45,-14,14],[45,12,14],[45,12,30],[45,-14,30]],linha)};
+ const chao=group(svg);caixa(chao,-160,-150,-6,320,300,6,{line:"#3b424c",fill:"#131519",w:1});
+ /* [centro para a ordem de desenho, momento em que surge, desenho] */
+ const coisas=[
+  [[0,0],-1,casa],
+  [[-27,90],.05,g=>{for(let i=0;i<5;i++)caixa(g,-32,42+i*22,0,20,14,2)}],
+  [[-100,-80],.12,g=>arvore(g,-100,-80,1.5)],
+  [[-125,0],.18,g=>arvore(g,-125,0,1)],
+  [[-20,-110],.24,g=>arvore(g,-20,-110,1.2)],
+  [[110,-10],.32,g=>{caixa(g,75,-70,0,70,110,3);cx(g,[[83,-62,3],[137,-62,3],[137,32,3],[83,32,3]],agua)}],
+  [[40,75],.42,g=>pessoa(g,30,75)],
+  [[55,82],.46,g=>pessoa(g,48,82)],
+  [[-95,95],.54,g=>{caixa(g,-130,80,8,66,30,14);caixa(g,-114,82,22,32,26,12,ac);for(const a of[-124,-82]){caixa(g,a,106,0,12,6,12);caixa(g,a,78,0,12,6,12)}}],
+  [[60,135],.64,g=>{for(let i=0;i<13;i++)caixa(g,-10+i*13,140,0,3,3,18);caixa(g,-10,141,12,159,1,3)}],
+  [[105,90],.72,g=>{caixa(g,85,80,9,44,12,3);caixa(g,85,80,12,44,3,14);for(const a of[87,124])caixa(g,a,82,0,3,8,9)}],
+  [[-60,130],.8,g=>{caixa(g,-62,128,0,3,3,62);caixa(g,-66,124,62,11,11,8,ac)}],
+  [[140,70],.88,g=>arvore(g,140,70,.8)]];
+ coisas.sort((a,b)=>a[0][0]+a[0][1]-b[0][0]-b[0][1]);
+ const list=coisas.map(([c,t,f])=>{const g=group(svg);f(g);return{g,t}});
+ return{two:1,pose:t=>{for(const q of list){if(q.t<0)continue;const a=ease(clamp((t-q.t*.85)/.14));shift(q.g,[0,0,45],1-a);q.g.setAttribute("opacity",a.toFixed(2))}}}}
 
 const figs=[["movel",movel],["barco",barco],["casa",casa],["distri",distri]].map(([id,f])=>{const svg=document.getElementById(id),el=svg.closest(".case");
  const fig=f(svg);if(ETQ[id])etiquetar(svg,fig,ETQ[id]);let b=null;for(const t of[0,1]){fig.pose(t);const n=svg.getBBox();
