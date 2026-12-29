@@ -116,7 +116,7 @@ function movel(svg){
   [[0,185,0],ripas(81,250,6,26,7,40),["BAR.3",[260,255,20],[58,42]]],
   [[0,275,0],[[85,279,18,170,14,6],...rep(3,i=>[[95+i*70,281,0,7,10,18]])],["BAR.4",[85,293,18],[-72,38]]]];
  const list=partes.map(([move,caixas,rot])=>{const g=group(svg);
-  for(const[x,y,z,w,dp,h]of[...caixas].sort((u,v)=>meio(u)-meio(v))){const X=x+w,Y=y+dp,Z=z+h,o={line:A,fill:"#16191e",w:.9};
+  for(const[x,y,z,w,dp,h]of[...caixas].sort((u,v)=>meio(u)-meio(v))){const X=x+w,Y=y+dp,Z=z+h,o={line:/^(FX-570|CLG|BAR\.[12])/.test(rot[0])?"#e8edf3":A,fill:"#16191e",w:.9};
    el(g,q([[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]]),o);el(g,q([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]]),o);el(g,q([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]]),o)}
   return{g,move,rot}});
  /* rótulos por cima de tudo: código e duas linhas a fazer de texto */
@@ -157,6 +157,11 @@ function casa(svg){const h=D.house,k=24,cx=-3.6,cy=11,cz=5.2;
   prism(walls,f.ext);prism(inner,f.int);
   for(const[fl,q]of h.front)if(fl===i)frontw.items.push({q,el:el(frontw.g,"",{line:A,w:1,fill:"rgba(79,209,181,.12)"})})});
  const roof=part([0,0,165],G);for(const q of h.roof)roof.items.push({q,el:el(roof.g,"",{fill:"rgba(14,16,19,.55)",w:.8})});
+ const PEDRA="#e8d5aa";
+ h.floors.forEach((f,i)=>{const cant=part([0,185,(i-1.5)*92],PEDRA);
+  for(const[fl,[a,b,,d]]of h.front){if(fl!==i)continue;const L=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/L,(b[1]-a[1])/L],z0=a[2],z1=d[2];
+   const r=(s0,s1,za,zb)=>{const p=(s,z)=>[a[0]+u[0]*s,a[1]+u[1]*s,z],q=[p(s0,za),p(s1,za),p(s1,zb),p(s0,zb)];cant.items.push({q,el:el(cant.g,"",{line:PEDRA,w:1,fill:"rgba(232,213,170,.3)"})})};
+   r(-.17,0,z0,z1);r(L,L+.17,z0,z1);r(-.24,L+.24,z1,z1+.26);if(z1-z0<2)r(-.3,L+.3,z0-.14,z0)}});
  for(const q of parts)for(const it of q.items)it.el.setAttribute("d",path(it.q.map(v=>pt(v,zero))));
  let last=-1;
  return{two:1,list:parts,de:t=>ease(clamp((t-.5)/.5)),pose:t=>{const m=ease(clamp((t-.1)/.34)),e=ease(clamp((t-.5)/.5));
@@ -166,7 +171,7 @@ function casa(svg){const h=D.house,k=24,cx=-3.6,cy=11,cz=5.2;
 /* etiquetas: [parte, código, desvio]; ancoram no ponto da peça mais saliente na direção do desvio */
 const ETQ={
  barco:[[3,"DK-01",[-60,-34]],[3,"DK-02",[54,-30]],[2,"INT-01",[-72,-12]],[2,"INT-02",[64,-6]],[1,"BH-T02",[-70,18]],[1,"BH-T04",[66,22]],[0,"HL-BB",[-50,44]],[0,"HL-EB",[52,40]]],
- casa:[[9,"COB-01",[-58,-22]],[6,"P2-EXT",[-60,-8]],[7,"P2-INT",[62,-34]],[3,"P1-EXT",[62,-4]],[4,"P1-INT",[-120,-22]],[0,"P0-EXT",[56,34]],[5,"ALC-01",[-52,30]],[2,"ALC-00",[-40,44]]]};
+ casa:[[9,"COB-01",[-58,-22]],[6,"P2-EXT",[-60,-8]],[7,"P2-INT",[62,-34]],[3,"P1-EXT",[62,-4]],[4,"P1-INT",[-44,-58]],[0,"P0-EXT",[56,34]],[11,"CANT-03",[-58,8]],[12,"CANT-02",[-62,-20]],[10,"CANT-01",[-58,34]]]};
 function etiquetar(svg,fig,lista){const marcas=lista.map(([i,cod,[dx,dy]])=>{const q=fig.list[i];
   let x=0,y=0,m=-1e9;for(const c of q.g.querySelectorAll("path"))for(const par of(c.getAttribute("d").match(/-?[\d.]+,-?[\d.]+/g)||[])){const[u,v]=par.split(",").map(Number),k=u*dx+v*dy;if(k>m){m=k;x=u;y=v}}
   const r=group(svg),tx=x+dx,ty=y+dy,w=60,h=28,left=dx<0?tx-w:tx;
