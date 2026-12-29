@@ -185,9 +185,19 @@ function distri(svg){
  const linha={line:G,fill:"#16191e",w:.9},ac={line:A,fill:"#16191e",w:.9},agua={line:A,fill:"#123a36",w:.9};
  const cx=(g,l,o)=>el(g,path(l),o);
  const caixa=(g,x,y,z,w,d,h,o=linha)=>{const X=x+w,Y=y+d,Z=z+h;cx(g,[[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],o);cx(g,[[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],o);cx(g,[[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],o)};
- const arvore=(g,x,y,k)=>{caixa(g,x-2,y-2,0,4,4,18*k);const z=18*k,r=16*k,T=[x,y,z+44*k],c=[[x-r,y-r,z+16*k],[x+r,y-r,z+16*k],[x+r,y+r,z+16*k],[x-r,y+r,z+16*k]],B=[x,y,z];
-  for(let i=0;i<4;i++){cx(g,[c[i],c[(i+1)%4],B],ac);cx(g,[c[i],c[(i+1)%4],T],ac)}};
- const pessoa=(g,x,y)=>{caixa(g,x,y,0,3,4,12);caixa(g,x+6,y,0,3,4,12);caixa(g,x,y,12,9,4,16);caixa(g,x+1.5,y,30,6,4,7)};
+ /* prisma de base qualquer (só as faces voltadas para a frente), cilindro e bola */
+ const prisma=(g,pts,z,h,o=linha)=>{const n=pts.length;pts.map((a,i)=>[a,pts[(i+1)%n]]).filter(([a,b])=>(b[1]-a[1])-(b[0]-a[0])>0)
+   .forEach(([a,b])=>cx(g,[[...a,z],[...b,z],[...b,z+h],[...a,z+h]],{...o,line:o.fill||"#16191e"}));
+  const frente=pts.filter((a,i)=>{const b=pts[(i+1)%n],c=pts[(i+n-1)%n];return((b[1]-a[1])-(b[0]-a[0])>0)||((a[1]-c[1])-(a[0]-c[0])>0)});
+  frente.sort((a,b)=>(a[0]-a[1])-(b[0]-b[1]));el(g,path(frente.map(a=>[...a,z]),true),{line:o.line,w:o.w});
+  for(const a of[frente[0],frente[frente.length-1]])el(g,path([[...a,z],[...a,z+h]],true),{line:o.line,w:o.w});cx(g,pts.map(a=>[...a,z+h]),o)};
+ const roda=(x,y,r,n=20)=>[...Array(n)].map((_,i)=>[x+r*Math.cos(i*2*Math.PI/n),y+r*Math.sin(i*2*Math.PI/n)]);
+ const cil=(g,x,y,z,r,h,o)=>prisma(g,roda(x,y,r),z,h,o);
+ const bola=(g,x,y,z,r,o=ac)=>{const[u,v]=P([x,y,z]).split(",").map(Number);
+  el(g,"M"+(u-r)+" "+v+"a"+r+" "+r+" 0 1 0 "+2*r+" 0a"+r+" "+r+" 0 1 0 "+-2*r+" 0",o);
+  el(g,"M"+(u-r*.62)+" "+(v+r*.1)+"q"+r*.1+" "+r*.5+" "+r*.7+" "+r*.6,{line:o.line,w:.6,op:.55})};
+ const arvore=(g,x,y,k)=>{cil(g,x,y,0,2.2*k,20*k);bola(g,x-6*k,y+5*k,26*k,11*k);bola(g,x+8*k,y-6*k,28*k,12*k);bola(g,x,y,38*k,15*k)};
+ const pessoa=(g,x,y)=>{for(const d of[0,6])cil(g,x+d,y,0,1.7,13);cil(g,x+3,y,13,5,15);bola(g,x+3,y,35,5,linha)};
  const casa=g=>{const x=-45,y=-30,X=45,Y=30,Z=40,m=0,T=66;caixa(g,x,y,0,90,60,Z,ac);
   cx(g,[[x,y,Z],[X,y,Z],[X,m,T],[x,m,T]],ac);cx(g,[[x,Y,Z],[X,Y,Z],[X,m,T],[x,m,T]],ac);cx(g,[[X,y,Z],[X,m,T],[X,Y,Z]],ac);
   cx(g,[[-30,30,0],[-14,30,0],[-14,30,26],[-30,30,26]],linha);for(const a of[0,22])cx(g,[[a,30,14],[a+15,30,14],[a+15,30,30],[a,30,30]],linha);
@@ -214,21 +224,23 @@ function distri(svg){
  /* [centro para a ordem de desenho, momento em que surge, desenho] */
  const coisas=[
   [[0,0],-1,casa],
-  [[-27,90],.05,g=>{for(let i=0;i<5;i++)caixa(g,-32,42+i*22,0,20,14,2)}],
-  [[-100,-80],.12,g=>arvore(g,-100,-80,1.5)],
-  [[-125,0],.18,g=>arvore(g,-125,0,1)],
+  [[-27,90],0,g=>{for(let i=0;i<5;i++)cil(g,-22+Math.sin(i*1.1)*5,48+i*21,0,8.5,2)}],
+  [[-100,-80],.08,g=>arvore(g,-100,-80,1.5)],
+  [[-125,0],.16,g=>arvore(g,-125,0,1.05)],
   [[-20,-110],.24,g=>arvore(g,-20,-110,1.2)],
-  [[110,-10],.32,g=>{caixa(g,75,-70,0,70,110,3);cx(g,[[83,-62,3],[137,-62,3],[137,32,3],[83,32,3]],agua)}],
-  [[40,75],.42,g=>pessoa(g,30,75)],
-  [[55,82],.46,g=>pessoa(g,48,82)],
-  [[-95,95],.54,g=>{caixa(g,-130,80,8,66,30,14);caixa(g,-114,82,22,32,26,12,ac);for(const a of[-124,-82]){caixa(g,a,106,0,12,6,12);caixa(g,a,78,0,12,6,12)}}],
-  [[60,135],.64,g=>{for(let i=0;i<13;i++)caixa(g,-10+i*13,140,0,3,3,18);caixa(g,-10,141,12,159,1,3)}],
-  [[105,90],.72,g=>{caixa(g,85,80,9,44,12,3);caixa(g,85,80,12,44,3,14);for(const a of[87,124])caixa(g,a,82,0,3,8,9)}],
-  [[-60,130],.8,g=>{caixa(g,-62,128,0,3,3,62);caixa(g,-66,124,62,11,11,8,ac)}],
-  [[140,70],.88,g=>arvore(g,140,70,.8)]];
+  [[110,-10],.34,g=>{const forma=(x,y,w,d,r)=>[[x+w-r,y+r,-90],[x+w-r,y+d-r,0],[x+r,y+d-r,90],[x+r,y+r,180]].flatMap(([a,b,g0])=>[...Array(7)].map((_,i)=>{const t=(g0+i*15)*Math.PI/180;return[a+r*Math.cos(t),b+r*Math.sin(t)]}));
+    prisma(g,forma(75,-70,70,112,30),0,3);prisma(g,forma(82,-63,56,98,24),3,.5,agua)}],
+  [[40,75],.46,g=>pessoa(g,30,75)],
+  [[55,82],.52,g=>pessoa(g,48,82)],
+  [[-95,95],.6,g=>{const banco=(x,y)=>{cil(g,x,y,0,2,9);cil(g,x,y,9,8,3)};banco(-118,82);banco(-95,72);cil(g,-98,98,0,3,17);cil(g,-98,98,17,21,3,ac);banco(-72,100);banco(-102,122)}],
+  [[60,135],.68,g=>{for(let i=0;i<13;i++){const x=-10+i*13;cil(g,x,141,0,1.6,16);bola(g,x,141,18,2.6,linha)}el(g,path([[-10,141,13],[146,141,13]],true),linha)}],
+  [[105,90],.76,g=>{for(const x of[90,124])cil(g,x,86,0,2,9);prisma(g,[[84,80],[130,80],[130,92],[84,92]],9,3);
+    el(g,"M"+P([84,81,12])+"Q"+P([84,79,30])+" "+P([96,80,28])+"L"+P([118,80,28])+"Q"+P([130,79,30])+" "+P([130,81,12]),linha)}],
+  [[-60,130],.84,g=>{cil(g,-60,130,0,5,3);cil(g,-60,130,3,1.6,60);bola(g,-60,130,68,8)}],
+  [[140,70],.9,g=>{bola(g,134,66,9,10);bola(g,146,74,8,9);bola(g,139,77,6,7)}]];
  coisas.sort((a,b)=>a[0][0]+a[0][1]-b[0][0]-b[0][1]);
  const list=coisas.map(([c,t,f])=>{const g=group(svg);f(g);return{g,t,z:h(...c)}});
- return{two:1,pose:t=>{const m=sm((t-.55)/.45);relevo(m);for(const q of list){const a=q.t<0?1:ease(clamp((t-q.t*.62)/.14));shift(q.g,[0,0,1],45*(1-a)+q.z*m);q.g.setAttribute("opacity",a.toFixed(2))}}}}
+ return{two:1,pose:t=>{const m=sm((t-.02)/.34);relevo(m);for(const q of list){const a=q.t<0?1:ease(clamp((t-.4-q.t*.5)/.12));shift(q.g,[0,0,1],45*(1-a)+q.z*m);q.g.setAttribute("opacity",a.toFixed(2))}}}}
 
 const figs=[["movel",movel],["barco",barco],["casa",casa],["distri",distri]].map(([id,f])=>{const svg=document.getElementById(id),el=svg.closest(".case");
  const fig=f(svg);if(ETQ[id])etiquetar(svg,fig,ETQ[id]);let b=null;for(const t of[0,1]){fig.pose(t);const n=svg.getBBox();
