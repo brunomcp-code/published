@@ -52,7 +52,7 @@ button.btn{background:none;color:inherit;font-family:inherit;cursor:pointer}
 .env{position:relative;overflow:hidden;width:132px;white-space:nowrap;transition:width .35s ease,border-color .35s}.env .face{display:flex;align-items:center;gap:8px;transition:opacity .15s .2s,transform .35s}.env .mail{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(8px);transition:opacity .15s,transform .35s}.env:hover,.env:focus-visible{width:260px;border-color:#4fd1b5}.env:hover .face,.env:focus-visible .face{opacity:0;transform:translateY(-8px);transition-delay:0s}.env:hover .mail,.env:focus-visible .mail{opacity:1;transform:none;transition-delay:.15s}@media(prefers-reduced-motion:reduce){.env,.env span{transition:none!important}}
 .botoes{display:flex;justify-content:flex-end;gap:8px;margin-top:auto}.botoes .env{margin-top:0;align-self:auto;flex:none;width:112px}.botoes .env:hover,.botoes .env:focus-visible,.botoes .env.aberto{width:230px;border-color:#4fd1b5}.botoes:has(.env:hover,.env:focus-visible,.env.aberto) .env:not(:hover,:focus-visible,.aberto){width:44px}.botoes:has(.env:hover,.env:focus-visible,.env.aberto) .env:not(:hover,:focus-visible,.aberto) .face span{display:none}.env.aberto .face{opacity:0;transform:translateY(-8px)}.env.aberto .mail{opacity:1;transform:none}
 .hero.duas{display:grid;grid-template-columns:5fr 6fr;gap:32px;align-items:center}.carro svg{display:block;width:100%;height:auto;overflow:visible}@media(min-width:761px){.carro svg{transform:scale(1.25);transform-origin:45% 55%}.band{overflow:clip}}@media(max-width:760px){.carro svg{transform:scale(1.18);transform-origin:50% 55%}.band{overflow:clip}}@media(max-width:760px){.hero.duas{grid-template-columns:1fr}}
-.c .ico{display:block;width:150px;height:90px;margin:-4px 0 12px;border:0;padding:0}
+.g .c{display:flex;flex-direction:column}.c .ico{display:block;flex:none;width:130px;height:80px;order:1;align-self:flex-end;margin:auto -6px -6px 0;border:0;padding:12px 0 0;box-sizing:content-box}
 </style>
 </head>
 <body data-l="pt">
@@ -449,8 +449,8 @@ const desenhos=[
   for(const x of l)li(g,x,W,true,"none","1 4");cx(g,-4,-18,0,36,36,36)},
  /* automação: uma peça, depois a série */
  g=>{cx(g,-44,-9,0,18,18,18,A,"#123a36");[0,1,2].forEach(i=>cx(g,-6+i*22,-9,0,14,18,18))}];
-document.querySelectorAll(".g .c").forEach((c,i)=>{if(!desenhos[i])return;const svg=el(c,"svg",{class:"ico","aria-hidden":"true"});c.prepend(svg);
- const g=el(svg,"g",{});desenhos[i](g);const b=g.getBBox();svg.setAttribute("viewBox",[b.x+b.width/2-70,b.y+b.height/2-42,140,84].join(" "))})})();
+document.querySelectorAll(".g .c").forEach((c,i)=>{if(!desenhos[i])return;const svg=el(c,"svg",{class:"ico","aria-hidden":"true",preserveAspectRatio:"xMaxYMax meet"});c.prepend(svg);
+ const g=el(svg,"g",{});desenhos[i](g);const b=g.getBBox();svg.setAttribute("viewBox",[b.x+b.width-140,b.y+b.height-84,141,85].join(" "))})})();
 </script>
 </body>
 </html>
