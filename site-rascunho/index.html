@@ -60,7 +60,7 @@ button.btn{background:none;color:inherit;font-family:inherit;cursor:pointer}
 <main>
 <div class="band"><div class="w hero duas"><div>
 <h1><span lang="pt-PT">Modelos BIM e automação para </span><span lang="en-GB">BIM models and automation for </span><span><span lang="pt-PT">menos trabalho repetido</span><span lang="en-GB">less repetitive work</span></span></h1>
-<p><span lang="pt-PT">Para ateliês de arquitetura e projetos que precisam de informação organizada: modelação, levantamento 3D e fluxos automatizados.</span><span lang="en-GB">For architecture practices and projects that need organised information: modelling, 3D survey and automated workflows.</span></p></div><div class="carro"><svg id="topo" viewBox="-285 -215 570 375" role="img" aria-label="Desenho do topo"></svg><div class="prov"><button type="button" id="ant" aria-label="Anterior">◀</button><span id="num"></span><button type="button" id="seg" aria-label="Seguinte">▶</button></div></div></div></div>
+<p><span lang="pt-PT">Para ateliês de arquitetura e projetos que precisam de informação organizada: modelação, levantamento 3D e fluxos automatizados.</span><span lang="en-GB">For architecture practices and projects that need organised information: modelling, 3D survey and automated workflows.</span></p></div><div class="carro"><svg id="topo" viewBox="-285 -255 570 420" role="img" aria-label="Desenho do topo"></svg><div class="prov"><button type="button" id="ant" aria-label="Anterior">◀</button><span id="num"></span><button type="button" id="seg" aria-label="Seguinte">▶</button></div></div></div></div>
 <div class="w">
 <section id="servicos"><h2><span lang="pt-PT">Serviços</span><span lang="en-GB">Services</span></h2>
 <div class="g">
@@ -347,12 +347,60 @@ function dois(svg){
    q.g.setAttribute("transform","translate("+dx*e+" "+dy*e+") rotate("+q.rot*e+" "+q.c[0]+" "+q.c[1]+")")}
   guias.setAttribute("opacity",suave(lim((t-.3)*2)))}}
 
+/* casa -> armazém -> prédio -> barco, em ciclo; cada um desmonta e ganha rótulos antes de passar ao seguinte */
+function zero(svg){
+ // cada modelo tem 10 peças; cada peça é um sólido de 8 vértices (base 0-3, topo 4-7)
+ const cx=(x,y,z,w,d,h)=>[[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z],[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]];
+ const agua=(x0,x1,yb,zb,yt,zt,e=4)=>{const a=Math.min(yb,yt),b=Math.max(yb,yt),za=a===yb?zb:zt,zc=b===yb?zb:zt;
+  return[[x0,a,za],[x1,a,za],[x1,b,zc],[x0,b,zc],[x0,a,za+e],[x1,a,za+e],[x1,b,zc+e],[x0,b,zc+e]]};
+ const casco=(xa,ya,xb,yb)=>[[xa,ya*.55,0],[xb,yb*.55,0],[xb,yb*.55+Math.sign(ya||yb)*4,0],[xa,ya*.55+Math.sign(ya||yb)*4,0],
+  [xa,ya,34],[xb,yb,34],[xb,yb+Math.sign(ya||yb)*4,34],[xa,ya+Math.sign(ya||yb)*4,34]];
+ const M=[
+  {p:[cx(-70,-50,-6,140,100,6),cx(-60,34,0,120,6,56),cx(-60,-40,0,120,6,56),cx(-60,-34,0,6,68,56),cx(54,-34,0,6,68,56),
+      agua(-68,68,52,54,0,94),agua(-68,68,-52,54,0,94),cx(26,-26,70,14,14,34),cx(-36,40,0,22,3,36),cx(8,40,16,30,3,22)],
+   v:[8,9],r:[[5,"COB-01",[52,-30]],[1,"PAR-02",[-56,34]],[8,"VAO-01",[-40,40]]]},
+  {p:[cx(-110,-66,-6,220,132,6),cx(-100,54,0,200,5,46),cx(-100,-59,0,200,5,46),cx(-100,-54,0,5,108,46),cx(95,-54,0,5,108,46),
+      agua(-104,104,62,46,0,70),agua(-104,104,-62,46,0,70),cx(-60,-10,70,120,20,12),cx(20,59,0,48,3,36),cx(-82,59,24,76,3,12)],
+   v:[8,9],r:[[7,"LAN-01",[46,-34]],[5,"COB-02",[-60,-30]],[8,"PORT-01",[46,36]]]},
+  {p:[cx(-60,-50,-6,120,100,6),cx(-45,-35,0,90,70,32),cx(-45,-35,34,90,70,32),cx(-45,-35,68,90,70,32),cx(-45,-35,102,90,70,32),
+      cx(-50,-40,136,100,80,6),cx(-18,-14,142,36,28,18),cx(-12,35,0,24,3,24),cx(-38,35,40,76,12,4),cx(-38,35,108,76,12,4)],
+   v:[7,8,9],r:[[6,"NUC-01",[50,-22]],[3,"PISO-03",[-62,-14]],[8,"VAR-01",[52,30]]]},
+  {p:[cx(-108,-30,6,14,60,6),casco(-94,44,20,44),casco(-94,-44,20,-44),casco(20,44,112,0),casco(20,-44,112,0),
+      cx(-98,-44,0,4,88,34),cx(-92,-42,34,112,84,5),[[20,-42,34],[104,-4,34],[104,4,34],[20,42,34],[20,-42,39],[104,-4,39],[104,4,39],[20,42,39]],
+      cx(-50,-28,39,74,56,28),cx(-58,-32,67,86,64,6)],
+   v:[8],r:[[9,"CAB-01",[50,-32]],[1,"HL-BB",[-58,36]],[7,"DK-01",[48,34]]]}];
+ const F=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
+ const media=v=>v.reduce((a,p)=>[a[0]+p[0]/v.length,a[1]+p[1]/v.length,a[2]+p[2]/v.length],[0,0,0]);
+ // posição desmontada: cada peça afasta-se do centro (a base fica)
+ for(const m of M){const c=media(m.p.slice(1).map(media));
+  m.x=m.p.map((q,i)=>{if(!i)return q;const o=media(q),d=[(o[0]-c[0])*.55,(o[1]-c[1])*.6,(o[2]-c[2])*.55+16];return q.map(p=>p.map((v,k)=>v+d[k]))})}
+ const raiz=el(svg,"g",{}),etq=el(svg,"g",{});
+ const pecas=[...Array(10)].map(()=>{const g=el(raiz,"g",{});return{g,f:F.map(()=>el(g,"path",{"stroke-linejoin":"round","stroke-width":.9}))}});
+ const rot=M.map(m=>m.r.map(([i,t,[dx,dy]])=>{const q=m.x[i];let best=null,k=-1e9;for(const p of q){const[u,v]=pr(p),s=u*dx+v*dy;if(s>k){k=s;best=[u,v]}}
+  const[x,y]=best,tx=x+dx,ty=y+dy,left=dx<0?tx-66:tx,g=el(etq,"g",{opacity:0});
+  el(g,"path",{d:"M"+x+" "+y+"L"+tx+" "+ty,stroke:"#c9d3df","stroke-width":.7});el(g,"circle",{cx:x,cy:y,r:2,fill:"#c9d3df"});
+  el(g,"rect",{x:left,y:ty-12,width:66,height:24,fill:"#0e1013",stroke:"#4a525e","stroke-width":.8});
+  el(g,"text",{x:left+7,y:ty+4,fill:A,style:"font:600 11px ui-monospace,Consolas,monospace"}).textContent=t;return g}));
+ const mistura=(a,b,t)=>a.map((p,i)=>p.map((v,k)=>v+(b[i][k]-v)*t));
+ return T=>{const n=M.length,f=Math.min(T*n,n-1e-6),i=Math.floor(f),t=f-i,m=M[i],prox=M[(i+1)%n];
+  // .00-.14 montado · .14-.36 desmonta · .36-.74 rótulos · .74-1 transforma-se no seguinte, já montado
+  const e=suave(lim((t-.14)/.22)),muda=suave(lim((t-.76)/.24)),op=suave(lim((t-.36)/.08))*(1-suave(lim((t-.70)/.06)));
+  const solidos=pecas.map((pc,k)=>{const q=muda>0?mistura(m.x[k],prox.p[k],muda):mistura(m.p[k],m.x[k],e);return{pc,k,q,c:media(q)}});
+  solidos.sort((a,b)=>(a.k?1:0)-(b.k?1:0)||(a.c[0]+a.c[1]+a.c[2])-(b.c[0]+b.c[1]+b.c[2]));
+  for(const{pc,k,q,c}of solidos){raiz.append(pc.g);const verde=(muda>.5?prox:m).v.includes(k);
+   F.forEach((face,j)=>{const[a,b,d,h]=face.map(v=>q[v]),u=[d[0]-a[0],d[1]-a[1],d[2]-a[2]],w=[h[0]-b[0],h[1]-b[1],h[2]-b[2]];
+    let nv=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const fc=media([a,b,d,h]);
+    if(nv[0]*(fc[0]-c[0])+nv[1]*(fc[1]-c[1])+nv[2]*(fc[2]-c[2])<0)nv=nv.map(v=>-v);
+    const ve=nv[0]+nv[1]+nv[2]>1e-6,e2=pc.f[j];e2.setAttribute("d",ve?path([a,b,d,h]):"M0 0");
+    e2.setAttribute("stroke",verde?A:k?W:"#3b424c");e2.setAttribute("fill",verde?"#123a36":"#14181d")})}
+  rot.forEach((l,j)=>l.forEach(g=>g.setAttribute("opacity",j===i?op:0)))}}
+
 /* para juntar um desenho: escrever a função e acrescentá-la aqui com a duração em ms */
-const desenhos=[[um,4200],[dois,3400]],svg=document.getElementById("topo"),num=document.getElementById("num");
+const desenhos=[[zero,20000,true],[um,4200],[dois,3400]],svg=document.getElementById("topo"),num=document.getElementById("num");
 let i=0,pedido=0;
-const mostra=()=>{cancelAnimationFrame(pedido);svg.replaceChildren();seed=11;const[f,dur]=desenhos[i],draw=f(svg);num.textContent=i+1;
- if(matchMedia("(prefers-reduced-motion: reduce)").matches)return draw(1);
- let t0=null;const passo=n=>{t0??=n;const t=lim((n-t0)/dur);draw(t);if(t<1)pedido=requestAnimationFrame(passo)};draw(0);pedido=requestAnimationFrame(passo)};
+const mostra=()=>{cancelAnimationFrame(pedido);svg.replaceChildren();seed=11;const[f,dur,ciclo]=desenhos[i],draw=f(svg);num.textContent=i+1;
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return draw(ciclo?.13:1);
+ let t0=null;const passo=n=>{t0??=n;const t=ciclo?((n-t0)/dur)%1:lim((n-t0)/dur);draw(t);if(ciclo||t<1)pedido=requestAnimationFrame(passo)};draw(0);pedido=requestAnimationFrame(passo)};
 const vai=d=>{i=(i+d+desenhos.length)%desenhos.length;mostra()};
 document.getElementById("ant").onclick=()=>vai(-1);document.getElementById("seg").onclick=()=>vai(1);svg.onclick=mostra;mostra();
 })();
