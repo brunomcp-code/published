@@ -34,7 +34,7 @@ dt{color:var(--ink);font-weight:600}dd{margin:0;color:var(--mute)}
 .end h2{margin:0;font-size:26px}
 footer{color:var(--mute);font-size:13px;padding-top:40px;padding-bottom:40px}
 
-.case{height:180vh}.case:has(#casa){height:240vh}
+.case{height:180vh}.case:has(#casa),.case:has(#movel){height:240vh}
 .stick{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:4fr 7fr;gap:32px;align-items:center}
 .stick svg{display:block;width:100%;height:auto;max-height:86vh}
 .stick h3{font-size:28px;line-height:1.2}
@@ -63,7 +63,7 @@ button.btn{background:none;color:inherit;font-family:inherit;cursor:pointer}
 <div class="c"><h3><span lang="pt-PT">Levantamento 3D para modelo</span><span lang="en-GB">3D survey to model</span></h3><p><span lang="pt-PT">Da nuvem de pontos a um modelo de trabalho.</span><span lang="en-GB">From point cloud to a working model.</span></p><ul><li><span lang="pt-PT">Tratamento da nuvem</span><span lang="en-GB">Point cloud processing</span></li><li><span lang="pt-PT">Modelo de referência</span><span lang="en-GB">Reference model</span></li><li><span lang="pt-PT">Origem de cada medida identificada</span><span lang="en-GB">Source of every dimension identified</span></li></ul></div>
 <div class="c"><h3><span lang="pt-PT">Automação com IA</span><span lang="en-GB">Automation with AI</span></h3><p><span lang="pt-PT">Scripts e fluxos para tarefas que se repetem.</span><span lang="en-GB">Scripts and workflows for repetitive tasks.</span></p><ul><li><span lang="pt-PT">Desenho paramétrico</span><span lang="en-GB">Parametric drawing</span></li><li><span lang="pt-PT">Listas e exportações</span><span lang="en-GB">Schedules and exports</span></li><li><span lang="pt-PT">Verificações</span><span lang="en-GB">Checks</span></li></ul></div></div></section>
 <section id="casos"><h2><span lang="pt-PT">Casos</span><span lang="en-GB">Cases</span></h2>
-<article class="case"><div class="stick"><div><span class="k"><span lang="pt-PT">AUTOMAÇÃO</span><span lang="en-GB">AUTOMATION</span></span><h3><span lang="pt-PT">Carpintarias das zonas comuns de um hotel</span><span lang="en-GB">Joinery for the common areas of a hotel</span></h3><dl><dt><span lang="pt-PT">Pedido</span><span lang="en-GB">Brief</span></dt><dd><span lang="pt-PT">Desenhar as carpintarias das zonas comuns.</span><span lang="en-GB">Draw the joinery for the common areas.</span></dd><dt><span lang="pt-PT">Método</span><span lang="en-GB">Method</span></dt><dd><span lang="pt-PT">Desenho automatizado.</span><span lang="en-GB">Automated drawing.</span></dd></dl><ul class="leg"><li><span lang="pt-PT">Tampo de pedra</span><span lang="en-GB">Stone top</span></li><li><span lang="pt-PT">Revestimento em teca</span><span lang="en-GB">Teak cladding</span></li><li><span lang="pt-PT">Estrutura metálica</span><span lang="en-GB">Steel frame</span></li><li><span lang="pt-PT">Armários em inox</span><span lang="en-GB">Stainless steel units</span></li><li><span lang="pt-PT">Banco</span><span lang="en-GB">Bench</span></li></ul><div class="bar"><i></i></div></div>
+<article class="case"><div class="stick"><div><span class="k"><span lang="pt-PT">AUTOMAÇÃO</span><span lang="en-GB">AUTOMATION</span></span><h3><span lang="pt-PT">Carpintarias das zonas comuns de um hotel</span><span lang="en-GB">Joinery for the common areas of a hotel</span></h3><dl><dt><span lang="pt-PT">Pedido</span><span lang="en-GB">Brief</span></dt><dd><span lang="pt-PT">Desenhar as carpintarias das zonas comuns.</span><span lang="en-GB">Draw the joinery for the common areas.</span></dd><dt><span lang="pt-PT">Método</span><span lang="en-GB">Method</span></dt><dd><span lang="pt-PT">Desenho automatizado.</span><span lang="en-GB">Automated drawing.</span></dd></dl><ul class="leg"><li><span lang="pt-PT">Teto ripado</span><span lang="en-GB">Slatted ceiling</span></li><li><span lang="pt-PT">Biombo em madeira</span><span lang="en-GB">Timber screen</span></li><li><span lang="pt-PT">Armário com ecrã</span><span lang="en-GB">Cupboard with screen</span></li><li><span lang="pt-PT">Biblioteca</span><span lang="en-GB">Library</span></li><li><span lang="pt-PT">Bar exterior</span><span lang="en-GB">Outdoor bar</span></li></ul><div class="bar"><i></i></div></div>
 <svg id="movel" viewBox="-370 -335 740 640" role="img" aria-label="Axonometria explodida: Carpintarias das zonas comuns de um hotel"></svg></div></article>
 
 <article class="case"><div class="stick"><div><span class="k"><span lang="pt-PT">LEVANTAMENTO → CNC</span><span lang="en-GB">SURVEY → CNC</span></span><h3><span lang="pt-PT">Embarcação de recreio</span><span lang="en-GB">Leisure boat</span></h3><dl><dt><span lang="pt-PT">Pedido</span><span lang="en-GB">Brief</span></dt><dd><span lang="pt-PT">Informação para fabrico a partir de uma nuvem de pontos.</span><span lang="en-GB">Fabrication information from a point cloud.</span></dd><dt><span lang="pt-PT">Método</span><span lang="en-GB">Method</span></dt><dd><span lang="pt-PT">Modelo de referência, peças paramétricas, lista de corte e DXF.</span><span lang="en-GB">Reference model, parametric parts, cutting list and DXF.</span></dd></dl><ul class="leg"><li><span lang="pt-PT">Convés</span><span lang="en-GB">Deck</span></li><li><span lang="pt-PT">Carpintaria interior</span><span lang="en-GB">Interior joinery</span></li><li><span lang="pt-PT">Anteparas</span><span lang="en-GB">Bulkheads</span></li><li><span lang="pt-PT">Casco</span><span lang="en-GB">Hull</span></li></ul><div class="bar"><i></i></div></div>
@@ -92,18 +92,42 @@ const clamp=v=>Math.min(1,Math.max(0,v)),ease=t=>t*t*(3-2*t);
 function simples(svg,parts){const list=parts.map(([move,draw])=>{const g=group(svg);draw(g);return{g,move}});
  return{pose:t=>{const e=ease(t);for(const q of list)shift(q.g,q.move,e)}}}
 
-/* balcão de bar exterior: 9,22 x 0,9 (+0,2) x 1,3 m */
-function movel(svg){const k=46,pt=(x,y,z)=>[(x-4.61)*k,(y-.45)*k,(z-.65)*k];
- const box=(g,x,y,z,w,dp,h,line)=>{const X=x+w,Y=y+dp,Z=z+h,o={line,fill:"#0e1013"};
-  el(g,path([pt(X,y,z),pt(X,Y,z),pt(X,Y,Z),pt(X,y,Z)]),o);el(g,path([pt(x,Y,z),pt(X,Y,z),pt(X,Y,Z),pt(x,Y,Z)]),o);el(g,path([pt(x,y,Z),pt(X,y,Z),pt(X,Y,Z),pt(x,Y,Z)]),o)};
- const xs=[...Array(9)].map((_,i)=>i*9.16/8);
- return simples(svg,[
-  [[0,-120,0],g=>{for(let i=0;i<8;i++){const x=xs[i]+.07;box(g,x,.06,.1,1.02,.55,.82);box(g,x+.44,.02,.55,.04,.04,.22,A)}}],
-  [[0,0,0],g=>{box(g,0,0,0,9.22,.08,.06);for(const x of xs)box(g,x,0,.06,.06,.08,1.14);box(g,0,0,1.2,9.22,.08,.06);
-    for(const x of xs)box(g,x,.08,0,.06,.74,.06);box(g,0,.82,0,9.22,.08,.06);for(const x of xs)box(g,x,.82,.06,.06,.08,1.14);for(const x of xs)box(g,x,.08,1.2,.06,.74,.06);box(g,0,.82,1.2,9.22,.08,.06)}],
-  [[0,115,0],g=>{for(let i=0;i<66;i++)box(g,.01+i*.14,.92,.04,.11,.04,1.2,A)}],
-  [[0,230,0],g=>{for(const x of[.6,3.2,5.8,8.4])box(g,x,.95,0,.2,.2,.42);box(g,0,.93,.42,9.22,.3,.07)}],
-  [[0,0,120],g=>box(g,-.05,-.1,1.26,9.32,1.2,.06)]])}
+/* hotel: ginásio, centro de negócios e pódio numa só sala; caixas [x,y,z,dx,dy,dz] */
+function movel(svg){
+ const rep=(n,f)=>[...Array(n)].map((_,i)=>f(i)).flat();
+ const ripas=(x,y,z,n,passo,h,y_)=>rep(n,i=>[y_?[x,y+i*passo,z,5,passo*.55,h]:[x+i*passo,y,z,passo*.55,5,h]]);
+ const pt=([x,y,z])=>[x-150,y-150,z-60],xy=v=>P(pt(v)).split(",").map(Number);
+ const meio=c=>c[0]+c[3]/2+c[1]+c[4]/2+c[2]+c[5]/2;
+ const sala=group(svg),so={line:"#3b424c",fill:"#131519",w:1},W=300,H=160,q=l=>path(l.map(pt));
+ el(sala,q([[0,0,0],[W,0,0],[W,W,0],[0,W,0]]),so);el(sala,q([[0,0,0],[0,W,0],[0,W,H],[0,0,H]]),so);el(sala,q([[0,0,0],[W,0,0],[W,0,H],[0,0,H]]),so);
+ /* [deslocamento, caixas, rótulo: código, ponto na peça, desvio do rótulo] — por ordem de desenho */
+ const partes=[
+  [[-95,0,35],[[4,150,0,22,125,8],...rep(5,i=>[[4,151+i*25,8,14,23,97]])],["FX-569.A",[8,270,100],[-70,-42]]],
+  [[0,0,0],rep(5,i=>[[20,153+i*25,10,6,19,93]]).concat([[27,188,48,3,52,34]]),["FX-569.B",[30,238,48],[-44,88]]],
+  [[-165,-45,15],[...rep(4,i=>[[4,10+i*40,0,22,3,105]])],["FX-570.A",[4,10,105],[-84,-30]]],
+  [[-165,-45,95],rep(4,i=>[[4,10,8+i*31,22,123,3]]),["FX-570.B",[20,40,104],[30,-58]]],
+  [[60,-60,160],rep(4,i=>[[160+i*30,20,139,3,3,28]]).concat(rep(3,i=>[[150,20+i*60,133,115,4,6]])),["CLG-403.A",[250,20,167],[48,-26]]],
+  [[60,-60,85],rep(6,i=>[[150+i*19.2,12,128,11.5,140,5]]),["CLG-403.B",[265,150,130],[62,8]]],
+  [[115,0,0],ripas(288,30,0,13,11,100,1),["LIN-213.A",[293,170,20],[36,44]]],
+  [[115,0,55],[[284,28,100,13,146,5]],["LIN-213.B",[297,100,105],[52,-30]]],
+  [[0,95,0],[[75,210,0,190,34,5],[80,215,5,180,24,47]],["BAR.1",[260,215,30],[78,6]]],
+  [[0,95,75],[[71,206,52,198,42,7]],["BAR.2",[269,206,59],[66,-34]]],
+  [[0,185,0],ripas(81,250,6,26,7,40),["BAR.3",[260,255,20],[58,42]]],
+  [[0,275,0],[[85,279,18,170,14,6],...rep(3,i=>[[95+i*70,281,0,7,10,18]])],["BAR.4",[85,293,18],[-72,38]]]];
+ const list=partes.map(([move,caixas,rot])=>{const g=group(svg);
+  for(const[x,y,z,w,dp,h]of[...caixas].sort((u,v)=>meio(u)-meio(v))){const X=x+w,Y=y+dp,Z=z+h,o={line:A,fill:"#16191e",w:.9};
+   el(g,q([[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]]),o);el(g,q([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]]),o);el(g,q([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]]),o)}
+  return{g,move,rot}});
+ /* rótulos por cima de tudo: código e duas linhas a fazer de texto */
+ for(const p of list){const[cod,pa,[dx,dy]]=p.rot,[x,y]=xy(pa),r=p.r=group(svg),tx=x+dx,ty=y+dy,w=74,h=30,left=dx<0?tx-w:tx;
+  el(r,"M"+x+" "+y+"L"+tx+" "+ty,{line:"#c9d3df",w:.7});el(r,"M"+(x-2)+" "+y+"a2 2 0 1 0 4 0a2 2 0 1 0-4 0",{line:"#c9d3df",fill:"#c9d3df"});
+  el(r,"M"+left+" "+(ty-h/2)+"h"+w+"v"+h+"h"+-w+"Z",{line:"#4a525e",fill:"#0e1013",w:.8});
+  const t=document.createElementNS(NS,"text");t.textContent=cod;t.setAttribute("x",left+7);t.setAttribute("y",ty-3);
+  t.setAttribute("fill",A);t.setAttribute("style","font:600 10px ui-monospace,Consolas,monospace");r.append(t);
+  el(r,"M"+(left+7)+" "+(ty+4)+"h"+(34+cod.length*2),{line:"#8d97a5",w:2,op:.55});el(r,"M"+(left+7)+" "+(ty+10)+"h"+(22+cod.length),{line:"#8d97a5",w:2,op:.35})}
+ return{two:1,pose:t=>{const e=ease(clamp(t/.7)),l=ease(clamp((t-.5)/.35));
+  for(const p of list){shift(p.g,p.move,e);shift(p.r,p.move,e);p.r.setAttribute("opacity",l.toFixed(2))}
+  sala.setAttribute("opacity",(1-.75*e).toFixed(2))}}}
 
 /* barco: linhas tiradas do modelo Rhino */
 function barco(svg){const lines=(g,l,o)=>el(g,l.map(p=>path(p,1)).join(""),o),b=D.boat;
