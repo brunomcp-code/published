@@ -108,8 +108,8 @@ function movel(svg){
  const partes=[
   [[-165,0,45],[[4,150,0,22,125,8,-100],...rep(5,i=>[[4,151+i*25,8,14,23,97]])],["FX-569.A",[8,270,100],[-70,-42]]],
   [[-70,0,20],rep(5,i=>[[20,153+i*25,10,6,19,93]]).concat([[27,188,48,3,52,34,200]]),["FX-569.B",[30,238,48],[-44,88]]],
-  [[-165,-45,85],[...rep(4,i=>[[4,10+i*40,0,22,3,105]])],["FX-570.A",[4,10,105],[-84,-30]]],
-  [[-95,-45,135],rep(4,i=>[[4,10,8+i*31,22,123,3]]),["FX-570.B",[20,40,104],[30,-58]]],
+  [[-165,-45,85],[],["FX-570.A",[4,10,105],[-84,-30]]],
+  [[-95,-45,85],[],["FX-570.B",[20,40,104],[30,-58]]],
   [[60,-60,160],rep(4,i=>[[160+i*30,20,139,3,3,28]]).concat(rep(3,i=>[[150,20+i*60,133,115,4,6]])),["CLG-403.A",[250,20,167],[48,-26]]],
   [[60,-60,85],rep(6,i=>[[150+i*19.2,12,128,11.5,140,5]]),["CLG-403.B",[265,150,130],[62,8]]],
   [[115,0,0],ripas(288,30,0,13,11,100,1),["LIN-213.A",[293,170,20],[36,44]]],
@@ -119,9 +119,32 @@ function movel(svg){
   [[0,185,0],ripas(81,250,6,26,7,40),["BAR.3",[260,255,20],[58,42]]],
   [[0,275,0],[[85,279,18,170,14,6],...rep(3,i=>[[95+i*70,281,0,7,10,18]])],["BAR.4",[85,293,18],[-72,38]]]];
  const list=partes.map(([move,caixas,rot])=>{const g=group(svg);
-  for(const[x,y,z,w,dp,h]of[...caixas].sort((u,v)=>meio(u)-meio(v))){const X=x+w,Y=y+dp,Z=z+h,o={line:/^(FX-570|CLG|BAR\.[12])/.test(rot[0])?"#e8edf3":A,fill:"#16191e",w:.9};
+  for(const[x,y,z,w,dp,h]of[...caixas].sort((u,v)=>meio(u)-meio(v))){const X=x+w,Y=y+dp,Z=z+h,o={line:/^(FX-569|CLG|BAR\.[12])/.test(rot[0])?"#e8edf3":A,fill:"#16191e",w:.9};
    el(g,q([[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]]),o);el(g,q([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]]),o);el(g,q([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]]),o)}
   return{g,move,rot}});
+ /* biblioteca: prumos ranhurados à frente, prateleiras ranhuradas atrás; grelha de células sem sobreposição */
+ const bib=(()=>{const X=[4,15,26],Y=[10,13,50,53,90,93,130,133],Z=[0,8,11,39,42,70,73,101,104,105];
+  const prumoY=j=>j%2===0,niveis=k=>k%2===1&&k<8;
+  const pecas=[];for(const j of[0,2,4,6])pecas.push({m:0,tem:(a,b,c)=>b===j&&a>=0&&a<2&&c>=0&&c<9&&!(a===1&&niveis(c))});
+  for(const k of[1,3,5,7])pecas.push({m:1,tem:(a,b,c)=>c===k&&a>=0&&a<2&&b>=0&&b<7&&!(a===0&&prumoY(b))});
+  const raiz=group(svg),cel=[];
+  for(const pc of pecas)for(let a=0;a<2;a++)for(let b=0;b<7;b++)for(let c=0;c<9;c++){if(!pc.tem(a,b,c))continue;
+   const i=[a,b,c],lim=[[X[a],X[a+1]],[Y[b],Y[b+1]],[Z[c],Z[c+1]]],g=group(raiz);
+   for(const n of[0,1,2]){const[u,v]=[0,1,2].filter(d=>d!==n),viz=(d,sg,f=0)=>{const q=i.slice();q[d]+=sg;q[n]+=f;return pc.tem(...q)};
+    if(viz(n,1))continue;
+    const ponto=(su,sv)=>{const q=[0,0,0];q[n]=lim[n][1];q[u]=lim[u][su];q[v]=lim[v][sv];return q};
+    el(g,q([ponto(0,0),ponto(1,0),ponto(1,1),ponto(0,1)]),{line:"#16191e",fill:"#16191e",w:.3});
+    let d="";for(const[d1,d2]of[[u,v],[v,u]])for(const lado of[0,1]){const sg=lado?1:-1;
+     if(viz(d1,sg)&&!viz(d1,sg,1))continue;
+     const ext=t=>{const r=[0,0,0];r[n]=lim[n][1];r[d1]=lim[d1][lado];r[d2]=lim[d2][t];return r};d+=path([ext(0),ext(1)].map(pt),true)}
+    if(d)el(g,d,{line:A,w:.9})}
+   cel.push({g,lim,m:pc.m})}
+  let ultimo=null;return(movs,e)=>{if(e===ultimo)return;ultimo=e;
+   const cx_=cel.map(c=>{const o=movs[c.m].map(v=>v*e);shift(c.g,movs[c.m],e);return{c,l:c.lim.map((r,d)=>[r[0]+o[d],r[1]+o[d]])}});
+   const atras=(a,b)=>a.l.some((r,d)=>r[1]<=b.l[d][0]+1e-6),visto=new Set(),ordem=[];
+   const visita=b=>{if(visto.has(b))return;visto.add(b);for(const a of cx_)if(a!==b&&atras(a,b)&&!atras(b,a))visita(a);ordem.push(b)};
+   cx_.forEach(visita);for(const o of ordem)raiz.append(o.c.g)}})();
+ {const r=svg.lastChild,ref=list.find(p=>p.rot[0]==="FX-570.A").g;svg.insertBefore(r,ref)}
  /* rótulos por cima de tudo: código e duas linhas a fazer de texto */
  for(const p of list){const[cod,pa,[dx,dy]]=p.rot,[x,y]=xy(pa),r=p.r=group(svg),tx=x+dx,ty=y+dy,w=74,h=30,left=dx<0?tx-w:tx;
   el(r,"M"+x+" "+y+"L"+tx+" "+ty,{line:"#c9d3df",w:.7});el(r,"M"+(x-2)+" "+y+"a2 2 0 1 0 4 0a2 2 0 1 0-4 0",{line:"#c9d3df",fill:"#c9d3df"});
@@ -129,7 +152,8 @@ function movel(svg){
   const t=document.createElementNS(NS,"text");t.textContent=cod;t.setAttribute("x",left+7);t.setAttribute("y",ty-3);
   t.setAttribute("fill",A);t.setAttribute("style","font:600 10px ui-monospace,Consolas,monospace");r.append(t);
   el(r,"M"+(left+7)+" "+(ty+4)+"h"+(34+cod.length*2),{line:"#8d97a5",w:2,op:.55});el(r,"M"+(left+7)+" "+(ty+10)+"h"+(22+cod.length),{line:"#8d97a5",w:2,op:.35})}
- return{two:1,pose:t=>{const e=ease(clamp(t/.7)),l=ease(clamp((t-.5)/.35));
+ const movs=["FX-570.A","FX-570.B"].map(c=>list.find(p=>p.rot[0]===c).move);
+ return{two:1,pose:t=>{const e=ease(clamp(t/.7)),l=ease(clamp((t-.5)/.35));bib(movs,e);
   for(const p of list){shift(p.g,p.move,e);shift(p.r,p.move,e);p.r.setAttribute("opacity",l.toFixed(2))}
   sala.setAttribute("opacity",(1-.75*e).toFixed(2))}}}
 
