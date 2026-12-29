@@ -34,9 +34,9 @@ dt{color:var(--ink);font-weight:600}dd{margin:0;color:var(--mute)}
 .end h2{margin:0;font-size:26px}
 footer{color:var(--mute);font-size:13px;padding-top:40px;padding-bottom:40px}
 
-.case{height:180vh}.case:has(#casa),.case:has(#movel),.case:has(#distri){height:240vh}
-.stick{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:4fr 7fr;gap:32px;align-items:center}
-.stick svg{display:block;width:100%;height:auto;max-height:86vh}
+.case{height:132vh}.case:has(#casa),.case:has(#movel),.case:has(#distri){height:160vh}
+.stick{position:sticky;top:7vh;height:86vh;display:grid;grid-template-columns:4fr 7fr;gap:32px;align-items:center}
+.stick svg{display:block;width:100%;height:auto;max-height:80vh}
 .stick h3{font-size:28px;line-height:1.2}
 .leg{list-style:none;padding:0;margin:28px 0 0;font:13px ui-monospace,Consolas,monospace;color:var(--mute)}
 .leg li{border-top:1px solid var(--line);padding:6px 0}
@@ -286,7 +286,7 @@ const figs=[["movel",movel],["barco",barco],["casa",casa],["distri",distri]].map
  svg.setAttribute("viewBox",[b.x-12,b.y-12,b.X-b.x+24,b.Y-b.y+24].join(" "));
  return{el,bar:el.querySelector(".bar i"),fig}});
 function frame(){for(const f of figs){const r=f.el.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)continue;
-  const t=clamp((-r.top/(r.height-innerHeight)-.04)/(f.fig.two?.8:.6));f.bar.style.transform="scaleX("+t+")";f.fig.pose(t)}}
+  const t=clamp((-r.top/(r.height-innerHeight)-.02)/(f.fig.two?.8:.6));f.bar.style.transform="scaleX("+t+")";f.fig.pose(t)}}
 addEventListener("scroll",()=>requestAnimationFrame(frame),{passive:true});addEventListener("resize",frame);
 for(const f of figs)f.fig.pose(0);frame();
 
