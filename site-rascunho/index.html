@@ -51,7 +51,7 @@ button.btn{background:none;color:inherit;font-family:inherit;cursor:pointer}
 .env{text-decoration:none;color:inherit}
 .env{position:relative;overflow:hidden;width:132px;white-space:nowrap;transition:width .35s ease,border-color .35s}.env .face{display:flex;align-items:center;gap:8px;transition:opacity .15s .2s,transform .35s}.env .mail{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(8px);transition:opacity .15s,transform .35s}.env:hover,.env:focus-visible{width:260px;border-color:#4fd1b5}.env:hover .face,.env:focus-visible .face{opacity:0;transform:translateY(-8px);transition-delay:0s}.env:hover .mail,.env:focus-visible .mail{opacity:1;transform:none;transition-delay:.15s}@media(prefers-reduced-motion:reduce){.env,.env span{transition:none!important}}
 .botoes{display:flex;justify-content:flex-end;gap:8px;margin-top:auto}.botoes .env{margin-top:0;align-self:auto;flex:none;width:112px}.botoes .env:hover,.botoes .env:focus-visible,.botoes .env.aberto{width:230px;border-color:#4fd1b5}.botoes:has(.env:hover,.env:focus-visible,.env.aberto) .env:not(:hover,:focus-visible,.aberto){width:44px}.botoes:has(.env:hover,.env:focus-visible,.env.aberto) .env:not(:hover,:focus-visible,.aberto) .face span{display:none}.env.aberto .face{opacity:0;transform:translateY(-8px)}.env.aberto .mail{opacity:1;transform:none}
-.hero.duas{max-width:1560px;padding-top:56px;padding-bottom:56px;display:grid;grid-template-columns:4fr 7fr;gap:32px;align-items:center}.carro svg{display:block;width:100%;height:auto;max-height:82vh;overflow:visible}@media(max-width:760px){.hero.duas{grid-template-columns:1fr}}
+.hero.duas{display:grid;grid-template-columns:5fr 6fr;gap:32px;align-items:center}.carro svg{display:block;width:100%;height:auto;overflow:visible}@media(min-width:761px){.carro svg{transform:scale(1.25);transform-origin:45% 55%}.band{overflow:clip}}@media(max-width:760px){.hero.duas{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-l="pt">
@@ -402,7 +402,7 @@ function zero(svg){
    const[x,y]=pr(a.map((q,k)=>(q+b[k])/2));el(g,"text",{x,y:y-4,"text-anchor":"middle",fill:W,style:"font:10px ui-monospace,Consolas,monospace"}).textContent=(v/10).toFixed(2)};
   cota([-w/2,Y,-6],[w/2,Y,-6],w);cota([X,-d/2,-6],[X,d/2,-6],d);cota([-X,d/2,0],[-X,d/2,h],h);return g});
  const rot=M.map(m=>{const l=m.r.map(([i,t,[dx,dy]])=>{let best=null,k=-1e9;for(const p of m.x[i]){const[u,v]=pr(p),s=u*dx+v*dy;if(s>k){k=s;best=[u,v]}}
-   const[x,y]=best;return{t,x,y,esq:dx<0,tx:Math.max(-215,Math.min(215,x+dx)),ty:Math.max(-238,Math.min(150,y+dy))}});
+   const[x,y]=best;return{t,x,y,esq:dx<0,tx:Math.max(-150,Math.min(168,x+dx)),ty:Math.max(-238,Math.min(150,y+dy))}});
   // em cada lado, afasta na vertical os rótulos que se sobrepõem
   for(const esq of[true,false]){const c=l.filter(o=>o.esq===esq).sort((a,b)=>a.ty-b.ty);
    c.forEach((o,j)=>{if(j)o.ty=Math.max(o.ty,c[j-1].ty+25)});
