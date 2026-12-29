@@ -74,10 +74,10 @@ button.btn{background:none;color:inherit;font-family:inherit;cursor:pointer}
 <svg id="distri" role="img" aria-label="Uma casa com o cenário a surgir à volta"></svg></div></article>
 </section>
 <section id="contactos"><h2><span lang="pt-PT">Contactos</span><span lang="en-GB">Contacts</span></h2>
-<div class="g"><div class="c"><h3>Bruno Pereira</h3><p><span lang="pt-PT">Arquiteto e BIM Manager, no Porto. Trabalha na organização de modelos em ArchiCAD: regras de informação, coordenação e fluxos que reduzem o trabalho repetido.</span><span lang="en-GB">Architect and BIM Manager, based in Porto, Portugal. Works on organising ArchiCAD models: information rules, coordination and workflows that cut repetitive work.</span></p><button class="btn env" type="button" id="abre-mail" aria-label="E-mail"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg></button></div><div class="c"><h3>Marco Kramer</h3><p><span lang="pt-PT">Arquiteto, com experiência em desenvolvimento de projeto. Trabalha na modelação e na pormenorização: desenhos claros e soluções preparadas para fabrico e obra.</span><span lang="en-GB">Architect with experience in design development. Works on modelling and detailing: clear drawings and solutions ready for fabrication and site.</span></p></div></div></section>
+<div class="g"><div class="c"><h3>Bruno Pereira</h3><p><span lang="pt-PT">Arquiteto e BIM Manager, no Porto. Trabalha na organização de modelos em ArchiCAD: regras de informação, coordenação e fluxos que reduzem o trabalho repetido.</span><span lang="en-GB">Architect and BIM Manager, based in Porto, Portugal. Works on organising ArchiCAD models: information rules, coordination and workflows that cut repetitive work.</span></p><button class="btn env" type="button" data-mail="brunomcp.arch@icloud.com" data-nome="Bruno" aria-label="E-mail"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg></button></div><div class="c"><h3>Marco Kramer</h3><p><span lang="pt-PT">Arquiteto, com experiência em desenvolvimento de projeto. Trabalha na modelação e na pormenorização: desenhos claros e soluções preparadas para fabrico e obra.</span><span lang="en-GB">Architect with experience in design development. Works on modelling and detailing: clear drawings and solutions ready for fabrication and site.</span></p><button class="btn env" type="button" data-mail="marcokrmr@gmail.com" data-nome="Marco" aria-label="E-mail"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg></button></div></div></section>
 </div>
 </main>
-<dialog id="caixa-mail" aria-labelledby="tit-mail"><h3 id="tit-mail"><span lang="pt-PT">Escrever ao Bruno</span><span lang="en-GB">Write to Bruno</span></h3><p><a href="mailto:brunomcp.arch@icloud.com">brunomcp.arch@icloud.com</a></p><textarea id="texto-mail" rows="6" aria-label="Mensagem / Message"></textarea><div class="linha"><button class="btn" type="button" id="fecha-mail"><span lang="pt-PT">Fechar</span><span lang="en-GB">Close</span></button><a class="btn pri" id="envia-mail" href="mailto:brunomcp.arch@icloud.com"><span lang="pt-PT">Abrir no e-mail</span><span lang="en-GB">Open in email</span></a></div></dialog>
+<dialog id="caixa-mail" aria-labelledby="tit-mail"><h3 id="tit-mail"><span lang="pt-PT">Escrever ao <b class="quem"></b></span><span lang="en-GB">Write to <b class="quem"></b></span></h3><p><a id="ver-mail"></a></p><textarea id="texto-mail" rows="6" aria-label="Mensagem / Message"></textarea><div class="linha"><button class="btn" type="button" id="fecha-mail"><span lang="pt-PT">Fechar</span><span lang="en-GB">Close</span></button><a class="btn pri" id="envia-mail" href="mailto:brunomcp.arch@icloud.com"><span lang="pt-PT">Abrir no e-mail</span><span lang="en-GB">Open in email</span></a></div></dialog>
 
 <footer class="w"><span lang="pt-PT">B&amp;M · rascunho</span><span lang="en-GB">B&amp;M · draft</span></footer>
 <script>
@@ -270,9 +270,12 @@ function setLang(l){document.body.dataset.l=l;document.documentElement.lang=l===
 lb.onclick=()=>setLang(document.body.dataset.l==="pt"?"en":"pt");
 if(!navigator.language.toLowerCase().startsWith("pt"))setLang("en");
 const cx=document.getElementById("caixa-mail"),tx=document.getElementById("texto-mail");
-document.getElementById("abre-mail").onclick=()=>cx.showModal();document.getElementById("fecha-mail").onclick=()=>cx.close();
+let para="";const vm=document.getElementById("ver-mail");
+for(const bt of document.querySelectorAll(".env"))bt.onclick=()=>{if(para!==bt.dataset.mail)tx.value="";para=bt.dataset.mail;
+ vm.textContent=para;vm.href="mailto:"+para;for(const q of cx.querySelectorAll(".quem"))q.textContent=bt.dataset.nome;cx.showModal()};
+document.getElementById("fecha-mail").onclick=()=>cx.close();
 cx.addEventListener("click",e=>{if(e.target===cx)cx.close()});
-document.getElementById("envia-mail").onclick=e=>{e.currentTarget.href="mailto:brunomcp.arch@icloud.com?body="+encodeURIComponent(tx.value)};
+document.getElementById("envia-mail").onclick=e=>{e.currentTarget.href="mailto:"+para+"?body="+encodeURIComponent(tx.value)};
 </script>
 </body>
 </html>
