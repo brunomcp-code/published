@@ -51,7 +51,7 @@ button.btn{background:none;color:inherit;font-family:inherit;cursor:pointer}
 .env{text-decoration:none;color:inherit}
 .env{position:relative;overflow:hidden;width:132px;white-space:nowrap;transition:width .35s ease,border-color .35s}.env .face{display:flex;align-items:center;gap:8px;transition:opacity .15s .2s,transform .35s}.env .mail{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(8px);transition:opacity .15s,transform .35s}.env:hover,.env:focus-visible{width:260px;border-color:#4fd1b5}.env:hover .face,.env:focus-visible .face{opacity:0;transform:translateY(-8px);transition-delay:0s}.env:hover .mail,.env:focus-visible .mail{opacity:1;transform:none;transition-delay:.15s}@media(prefers-reduced-motion:reduce){.env,.env span{transition:none!important}}
 .botoes{display:flex;justify-content:flex-end;gap:8px;margin-top:auto}.botoes .env{margin-top:0;align-self:auto;flex:none;width:112px}.botoes .env:hover,.botoes .env:focus-visible,.botoes .env.aberto{width:230px;border-color:#4fd1b5}.botoes:has(.env:hover,.env:focus-visible,.env.aberto) .env:not(:hover,:focus-visible,.aberto){width:44px}.botoes:has(.env:hover,.env:focus-visible,.env.aberto) .env:not(:hover,:focus-visible,.aberto) .face span{display:none}.env.aberto .face{opacity:0;transform:translateY(-8px)}.env.aberto .mail{opacity:1;transform:none}
-.hero.duas{display:grid;grid-template-columns:5fr 6fr;gap:32px;align-items:center}.carro svg{display:block;width:100%;height:auto;cursor:pointer}#num{font-size:30px;min-width:34px;text-align:center}.prov{display:flex;gap:12px;justify-content:center;align-items:center;font:700 15px 'Comic Sans MS',cursive;color:#111;background:#ffe600;padding:8px 10px;width:max-content;margin-left:auto}.prov button{background:#ff00c8;color:#ffe600;border:3px dashed #111;border-radius:0;font-size:20px;padding:4px 16px;cursor:pointer}@media(max-width:760px){.hero.duas{grid-template-columns:1fr}}
+.hero.duas{display:grid;grid-template-columns:5fr 6fr;gap:32px;align-items:center}.carro svg{display:block;width:100%;height:auto}@media(max-width:760px){.hero.duas{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-l="pt">
@@ -60,7 +60,7 @@ button.btn{background:none;color:inherit;font-family:inherit;cursor:pointer}
 <main>
 <div class="band"><div class="w hero duas"><div>
 <h1><span lang="pt-PT">Modelos BIM e automação para </span><span lang="en-GB">BIM models and automation for </span><span><span lang="pt-PT">menos trabalho repetido</span><span lang="en-GB">less repetitive work</span></span></h1>
-<p><span lang="pt-PT">Para ateliês de arquitetura e projetos que precisam de informação organizada: modelação, levantamento 3D e fluxos automatizados.</span><span lang="en-GB">For architecture practices and projects that need organised information: modelling, 3D survey and automated workflows.</span></p></div><div class="carro"><svg id="topo" viewBox="-285 -255 570 420" role="img" aria-label="Desenho do topo"></svg><div class="prov"><button type="button" id="ant" aria-label="Anterior">◀</button><span id="num"></span><button type="button" id="seg" aria-label="Seguinte">▶</button></div></div></div></div>
+<p><span lang="pt-PT">Para ateliês de arquitetura e projetos que precisam de informação organizada: modelação, levantamento 3D e fluxos automatizados.</span><span lang="en-GB">For architecture practices and projects that need organised information: modelling, 3D survey and automated workflows.</span></p></div><div class="carro"><svg id="topo" viewBox="-285 -255 570 420" role="img" aria-label="Desenho do topo"></svg></div></div></div>
 <div class="w">
 <section id="servicos"><h2><span lang="pt-PT">Serviços</span><span lang="en-GB">Services</span></h2>
 <div class="g">
@@ -306,46 +306,7 @@ const NS="http://www.w3.org/2000/svg",C=Math.cos(Math.PI/6),A="#4fd1b5",W="#e8ed
 const pr=([x,y,z])=>[(x-y)*C,(x+y)/2-z],P=q=>pr(q).map(v=>v.toFixed(1)).join(",");
 const path=(l,open)=>"M"+l.map(P).join("L")+(open?"":"Z");
 function el(g,tag,at){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);g.append(e);return e}
-const linha=(g,d,cor=W,w=.9,fill="none")=>el(g,"path",{d,stroke:cor,"stroke-width":w,fill,"stroke-linejoin":"round"});
-const caixa=(g,x,y,z,w,d,h,cor,fill="#14181d")=>{const X=x+w,Y=y+d,Z=z+h;
- for(const f of[[[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]],[[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],[[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]]])linha(g,path(f),cor,.9,fill)};
 const lim=v=>Math.min(1,Math.max(0,v)),suave=t=>t*t*(3-2*t);
-let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-
-/* 1: volume em L -> pontos, depois linhas, depois etiquetas */
-function um(svg){
- const modelo=el(svg,"g",{}),nuvem=el(svg,"g",{}),etq=el(svg,"g",{}),arestas=[];
- const vol=(x,y,w,d,h)=>{caixa(modelo,x,y,0,w,d,h,W);const X=x+w,Y=y+d;
-  for(const[a,b]of[[[x,y,h],[X,y,h]],[[X,y,h],[X,Y,h]],[[X,Y,h],[x,Y,h]],[[x,Y,h],[x,y,h]],[[x,Y,0],[X,Y,0]],[[X,y,0],[X,Y,0]],[[x,Y,0],[x,Y,h]],[[X,Y,0],[X,Y,h]],[[X,y,0],[X,y,h]]])arestas.push([a,b])};
- linha(modelo,path([[-140,-120,0],[140,-120,0],[140,120,0],[-140,120,0]]),"#2a3038");
- vol(-100,-80,170,70,90);vol(-100,-10,70,90,55);
- for(const z of[10,52])for(let x=-20;x<60;x+=30)linha(modelo,path([[x,-10,z],[x+18,-10,z],[x+18,-10,z+24],[x,-10,z+24]]),A,1.1,"#123a36");
- for(let y=10;y<70;y+=30)linha(modelo,path([[-30,y,14],[-30,y+18,14],[-30,y+18,40],[-30,y,40]]),A,1.1,"#123a36");
- const pts=[];for(const[a,b]of arestas){const n=Math.round(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])/4);
-  for(let i=0;i<n;i++){const t=rnd();pts.push(a.map((v,k)=>v+(b[k]-v)*t+(rnd()-.5)*6))}}
- for(let i=0;i<500;i++)pts.push([-140+rnd()*280,-120+rnd()*240,rnd()*3]);
- const cs=pts.map(p=>{const[x,y]=pr(p);return{x,y,r:rnd(),c:el(nuvem,"circle",{cx:x,cy:y,r:1,fill:"#c9d3df"})}});
- const marcas=[["NUVEM",[-60,110,0],[-44,30]],["MODELO",[70,-80,90],[46,-34]],["REGRAS",[-100,80,55],[-50,-40]]].map(([t,p,[dx,dy]])=>{
-  const g=el(etq,"g",{}),[x,y]=pr(p),tx=x+dx,ty=y+dy,left=dx<0?tx-62:tx;
-  el(g,"path",{d:"M"+x+" "+y+"L"+tx+" "+ty,stroke:"#c9d3df","stroke-width":.7});el(g,"circle",{cx:x,cy:y,r:2,fill:"#c9d3df"});
-  el(g,"rect",{x:left,y:ty-12,width:62,height:24,fill:"#0e1013",stroke:"#4a525e","stroke-width":.8});
-  el(g,"text",{x:left+8,y:ty+4,fill:A,style:"font:600 11px ui-monospace,Consolas,monospace"}).textContent=t;return g});
- return t=>{for(const q of cs){const a=suave(lim(t*3.2-q.r*.8)),s=suave(lim((t-.42)*3.4-q.r*.3));
-   q.c.setAttribute("cx",q.x+(1-a)*Math.sin(q.r*99)*60);q.c.setAttribute("cy",q.y-(1-a)*(40+q.r*60));q.c.setAttribute("opacity",a*(1-s*.93))}
-  modelo.setAttribute("opacity",suave(lim((t-.42)*3)));marcas.forEach((g,i)=>g.setAttribute("opacity",suave(lim((t-.72-i*.07)*8))))}}
-
-/* 2: peças soltas que se arrumam numa grelha */
-function dois(svg){
- const N=6,passo=42,pecas=[];
- linha(el(svg,"g",{}),path([[-135,-135,0],[135,-135,0],[135,135,0],[-135,135,0]]),"#2a3038");
- const guias=el(svg,"g",{});for(let i=0;i<=N;i++){const v=-126+i*passo;linha(guias,path([[v,-126,0],[v,126,0]],true),"#2a3038",.7);linha(guias,path([[-126,v,0],[126,v,0]],true),"#2a3038",.7)}
- for(let s=0;s<=2*(N-1);s++)for(let i=0;i<N;i++){const j=s-i;if(j<0||j>=N)continue;
-  const g=el(svg,"g",{}),h=14+((i+j)%3)*14,x=-120+i*passo,y=-120+j*passo;
-  caixa(g,x,y,0,30,30,h,(i+2*j)%5===0?A:W);
-  pecas.push({g,d:[(rnd()-.5)*150,(rnd()-.5)*150,30+rnd()*120],rot:(rnd()-.5)*70,r:rnd(),c:pr([x+15,y+15,h/2])})}
- return t=>{for(const q of pecas){const e=1-suave(lim((t-.12-q.r*.3)*2.1)),[dx,dy]=pr(q.d);
-   q.g.setAttribute("transform","translate("+dx*e+" "+dy*e+") rotate("+q.rot*e+" "+q.c[0]+" "+q.c[1]+")")}
-  guias.setAttribute("opacity",suave(lim((t-.3)*2)))}}
 
 /* casa -> armazém -> prédio -> barco, em ciclo; cada um desmonta, mostra o interior e ganha rótulos */
 function zero(svg){
@@ -466,14 +427,8 @@ function zero(svg){
   cotas.forEach((g,j)=>g.setAttribute("opacity",j===i?suave(lim(t/.06))*(1-suave(lim((t-.16)/.08))):0));
   rot.forEach((l,j)=>l.forEach((g,k)=>g.setAttribute("opacity",j===i?op*suave(lim((t-.40-k*.012)/.05)):0)))}}
 
-/* para juntar um desenho: escrever a função e acrescentá-la aqui com a duração em ms */
-const desenhos=[[zero,26000,true],[um,4200],[dois,3400]],svg=document.getElementById("topo"),num=document.getElementById("num");
-let i=0,pedido=0;
-const mostra=()=>{cancelAnimationFrame(pedido);svg.replaceChildren();seed=11;const[f,dur,ciclo]=desenhos[i],draw=f(svg);num.textContent=i+1;
- if(matchMedia("(prefers-reduced-motion: reduce)").matches)return draw(ciclo?.14:1);
- let t0=null;const passo=n=>{t0??=n;const t=ciclo?((n-t0)/dur)%1:lim((n-t0)/dur);draw(t);if(ciclo||t<1)pedido=requestAnimationFrame(passo)};draw(0);pedido=requestAnimationFrame(passo)};
-const vai=d=>{i=(i+d+desenhos.length)%desenhos.length;mostra()};
-document.getElementById("ant").onclick=()=>vai(-1);document.getElementById("seg").onclick=()=>vai(1);svg.onclick=mostra;mostra();
+const svg=document.getElementById("topo"),draw=zero(svg),DUR=26000;
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)draw(.14);else{let t0=null;const passo=n=>{t0??=n;draw(((n-t0)/DUR)%1);requestAnimationFrame(passo)};draw(0);requestAnimationFrame(passo)}
 })();
 </script>
 </body>
