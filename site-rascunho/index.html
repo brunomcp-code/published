@@ -46,8 +46,9 @@ footer{color:var(--mute);font-size:13px;padding-top:40px;padding-bottom:40px}
 button.btn{background:none;color:inherit;font-family:inherit;cursor:pointer}
 .mais{padding:24px 0 40px}.mais>h3{margin-bottom:18px}.peca{margin:0}.c.peca svg{height:220px}.peca ul{margin:0 0 10px;font-size:13.5px;color:var(--ink)}
 .maq{display:inline-block;margin-top:14px;font-size:12.5px;opacity:.65;text-decoration:none;color:inherit;border-bottom:1px solid currentColor}.maq:hover,.maq:focus-visible{opacity:1}
-.env{margin-top:14px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:40px;min-height:0;padding:0;line-height:0;cursor:pointer}.env svg{width:20px;height:20px;flex:none;border:0;margin:0;padding:0;color:#e8edf3}#caixa-mail{margin:auto;width:min(440px,calc(100vw - 32px));background:#16191e;color:#e8edf3;border:1px solid #3b424c;border-radius:10px;padding:22px}#caixa-mail::backdrop{background:rgba(0,0,0,.6)}#caixa-mail textarea{width:100%;box-sizing:border-box;margin:12px 0;background:#0e1013;color:inherit;border:1px solid #3b424c;border-radius:6px;padding:10px;font:inherit;resize:vertical}#caixa-mail .linha{display:flex;justify-content:flex-end;gap:10px}
+.env{margin-top:14px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:40px;min-height:0;padding:0;line-height:0;cursor:pointer}.env svg{width:20px;height:20px;flex:none;border:0;margin:0;padding:0;color:#e8edf3}
 #contactos .c{display:flex;flex-direction:column}.env{align-self:flex-end;margin-top:auto;width:auto;padding:0 14px;gap:8px;line-height:1}#contactos .c p{margin-bottom:14px}
+.env{text-decoration:none;color:inherit}
 </style>
 </head>
 <body data-l="pt">
@@ -75,10 +76,9 @@ button.btn{background:none;color:inherit;font-family:inherit;cursor:pointer}
 <svg id="distri" role="img" aria-label="Uma casa com o cenário a surgir à volta"></svg></div></article>
 </section>
 <section id="contactos"><h2><span lang="pt-PT">Contactos</span><span lang="en-GB">Contacts</span></h2>
-<div class="g"><div class="c"><h3>Bruno Pereira</h3><p><span lang="pt-PT">Arquiteto e BIM Manager, no Porto. Trabalha na organização de modelos em ArchiCAD: regras de informação, coordenação e fluxos que reduzem o trabalho repetido.</span><span lang="en-GB">Architect and BIM Manager, based in Porto, Portugal. Works on organising ArchiCAD models: information rules, coordination and workflows that cut repetitive work.</span></p><button class="btn env" type="button" data-mail="brunomcp.arch@icloud.com" data-nome="Bruno" aria-label="E-mail"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg><span lang="pt-PT">Contactar</span><span lang="en-GB">Contact</span></button></div><div class="c"><h3>Marco Kramer</h3><p><span lang="pt-PT">Arquiteto, com experiência em desenvolvimento de projeto. Trabalha na modelação e na pormenorização: desenhos claros e soluções preparadas para fabrico e obra.</span><span lang="en-GB">Architect with experience in design development. Works on modelling and detailing: clear drawings and solutions ready for fabrication and site.</span></p><button class="btn env" type="button" data-mail="marcokrmr@gmail.com" data-nome="Marco" aria-label="E-mail"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg><span lang="pt-PT">Contactar</span><span lang="en-GB">Contact</span></button></div></div></section>
+<div class="g"><div class="c"><h3>Bruno Pereira</h3><p><span lang="pt-PT">Arquiteto e BIM Manager, no Porto. Trabalha na organização de modelos em ArchiCAD: regras de informação, coordenação e fluxos que reduzem o trabalho repetido.</span><span lang="en-GB">Architect and BIM Manager, based in Porto, Portugal. Works on organising ArchiCAD models: information rules, coordination and workflows that cut repetitive work.</span></p><a class="btn env" href="mailto:brunomcp.arch@icloud.com" title="brunomcp.arch@icloud.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg><span lang="pt-PT">Contactar</span><span lang="en-GB">Contact</span></a></div><div class="c"><h3>Marco Kramer</h3><p><span lang="pt-PT">Arquiteto, com experiência em desenvolvimento de projeto. Trabalha na modelação e na pormenorização: desenhos claros e soluções preparadas para fabrico e obra.</span><span lang="en-GB">Architect with experience in design development. Works on modelling and detailing: clear drawings and solutions ready for fabrication and site.</span></p><a class="btn env" href="mailto:marcokrmr@gmail.com" title="marcokrmr@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg><span lang="pt-PT">Contactar</span><span lang="en-GB">Contact</span></a></div></div></section>
 </div>
 </main>
-<dialog id="caixa-mail" aria-labelledby="tit-mail"><h3 id="tit-mail"><span lang="pt-PT">Escrever ao <b class="quem"></b></span><span lang="en-GB">Write to <b class="quem"></b></span></h3><p><a id="ver-mail"></a></p><textarea id="texto-mail" rows="6" aria-label="Mensagem / Message"></textarea><div class="linha"><button class="btn" type="button" id="fecha-mail"><span lang="pt-PT">Fechar</span><span lang="en-GB">Close</span></button><a class="btn pri" id="envia-mail" href="mailto:brunomcp.arch@icloud.com"><span lang="pt-PT">Abrir no e-mail</span><span lang="en-GB">Open in email</span></a></div></dialog>
 
 <footer class="w"><span lang="pt-PT">B&amp;M · rascunho</span><span lang="en-GB">B&amp;M · draft</span></footer>
 <script>
@@ -106,10 +106,10 @@ function movel(svg){
  el(sala,q([[0,0,0],[W,0,0],[W,W,0],[0,W,0]]),so);el(sala,q([[0,0,0],[0,W,0],[0,W,H],[0,0,H]]),so);el(sala,q([[0,0,0],[W,0,0],[W,0,H],[0,0,H]]),so);
  /* [deslocamento, caixas, rótulo: código, ponto na peça, desvio do rótulo] — por ordem de desenho */
  const partes=[
-  [[-165,0,45],[[4,150,0,22,125,8],...rep(5,i=>[[4,151+i*25,8,14,23,97]])],["FX-569.A",[8,270,100],[-70,-42]]],
+  [[-165,0,45],[[4,150,0,22,125,8,-100],...rep(5,i=>[[4,151+i*25,8,14,23,97]])],["FX-569.A",[8,270,100],[-70,-42]]],
   [[-70,0,20],rep(5,i=>[[20,153+i*25,10,6,19,93]]).concat([[27,188,48,3,52,34,200]]),["FX-569.B",[30,238,48],[-44,88]]],
   [[-165,-45,85],[...rep(4,i=>[[4,10+i*40,0,22,3,105]])],["FX-570.A",[4,10,105],[-84,-30]]],
-  [[-165,-45,165],rep(4,i=>[[4,10,8+i*31,22,123,3]]),["FX-570.B",[20,40,104],[30,-58]]],
+  [[-95,-45,135],rep(4,i=>[[4,10,8+i*31,22,123,3]]),["FX-570.B",[20,40,104],[30,-58]]],
   [[60,-60,160],rep(4,i=>[[160+i*30,20,139,3,3,28]]).concat(rep(3,i=>[[150,20+i*60,133,115,4,6]])),["CLG-403.A",[250,20,167],[48,-26]]],
   [[60,-60,85],rep(6,i=>[[150+i*19.2,12,128,11.5,140,5]]),["CLG-403.B",[265,150,130],[62,8]]],
   [[115,0,0],ripas(288,30,0,13,11,100,1),["LIN-213.A",[293,170,20],[36,44]]],
@@ -270,13 +270,6 @@ const lb=document.getElementById("lang");
 function setLang(l){document.body.dataset.l=l;document.documentElement.lang=l==="en"?"en-GB":"pt-PT";lb.textContent=l==="en"?"PT":"EN";frame()}
 lb.onclick=()=>setLang(document.body.dataset.l==="pt"?"en":"pt");
 if(!navigator.language.toLowerCase().startsWith("pt"))setLang("en");
-const cx=document.getElementById("caixa-mail"),tx=document.getElementById("texto-mail");
-let para="";const vm=document.getElementById("ver-mail");
-for(const bt of document.querySelectorAll(".env"))bt.onclick=()=>{if(para!==bt.dataset.mail)tx.value="";para=bt.dataset.mail;
- vm.textContent=para;vm.href="mailto:"+para;for(const q of cx.querySelectorAll(".quem"))q.textContent=bt.dataset.nome;cx.showModal()};
-document.getElementById("fecha-mail").onclick=()=>cx.close();
-cx.addEventListener("click",e=>{if(e.target===cx)cx.close()});
-document.getElementById("envia-mail").onclick=e=>{e.currentTarget.href="mailto:"+para+"?body="+encodeURIComponent(tx.value)};
 </script>
 </body>
 </html>
